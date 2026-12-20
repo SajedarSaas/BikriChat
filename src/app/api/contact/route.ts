@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { generateId, readDb, writeDb } from "@/lib/db";
+import { generateId, readDbAsync, writeDbAsync } from "@/lib/db";
 import { checkRateLimit, getClientKey } from "@/lib/rateLimit";
 
 export async function POST(req: Request) {
@@ -33,7 +33,7 @@ export async function POST(req: Request) {
       );
     }
 
-    const db = readDb();
+    const db = await readDbAsync();
     const now = new Date().toISOString();
     const submission = {
       id: generateId("cnt"),
@@ -64,7 +64,7 @@ export async function POST(req: Request) {
       });
     }
 
-    writeDb(db);
+    await writeDbAsync(db);
     return NextResponse.json({ ok: true, id: submission.id }, { status: 201 });
   } catch {
     return NextResponse.json({ error: "Invalid contact submission." }, { status: 400 });

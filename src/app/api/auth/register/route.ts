@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { appendAuditLog, generateId, readDb, writeDb } from "@/lib/db";
+import { appendAuditLog, generateId, readDbAsync, writeDbAsync } from "@/lib/db";
 import { hashPassword, sanitizeUser, setSessionCookie } from "@/lib/auth";
 import { checkRateLimit, getClientKey } from "@/lib/rateLimit";
 import { UserRole } from "@/lib/types";
@@ -28,7 +28,7 @@ export async function POST(req: Request) {
     const allowedRoles: UserRole[] = ["merchant_admin", "partner", "super_admin"];
     const role: UserRole = allowedRoles.includes(requestedRole) ? requestedRole : "merchant_admin";
 
-    const db = readDb();
+    const db = await readDbAsync();
     if (db.users.some((u) => u.email === email)) {
       return NextResponse.json({ error: "An account with this email already exists." }, { status: 409 });
     }
@@ -67,7 +67,7 @@ export async function POST(req: Request) {
       details: `Registered ${role} account for ${email}`,
     });
 
-    writeDb(db);
+    await writeDbAsync(db);
     await setSessionCookie(user.id);
 
     return NextResponse.json({ user: sanitizeUser(user) }, { status: 201 });

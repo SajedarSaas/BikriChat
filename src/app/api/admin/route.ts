@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import { getSessionUser } from "@/lib/auth";
-import { readDb, writeDb } from "@/lib/db";
+import { readDbAsync, writeDbAsync } from "@/lib/db";
 
 export async function GET() {
   const user = await getSessionUser();
@@ -9,7 +9,7 @@ export async function GET() {
     return NextResponse.json({ error: "Super-admin access required." }, { status: 403 });
   }
 
-  const db = readDb();
+  const db = await readDbAsync();
   return NextResponse.json({
     tenants: db.tenants,
     templates: db.templates,
@@ -30,7 +30,7 @@ export async function PATCH(req: Request) {
 
   try {
     const body = await req.json();
-    const db = readDb();
+    const db = await readDbAsync();
 
     if (body.type === "template" && body.id && body.status) {
       const tpl = db.templates.find((t) => t.id === body.id);
@@ -47,7 +47,7 @@ export async function PATCH(req: Request) {
       }
     }
 
-    writeDb(db);
+    await writeDbAsync(db);
     return NextResponse.json({ ok: true });
   } catch {
     return NextResponse.json({ error: "Update failed." }, { status: 400 });

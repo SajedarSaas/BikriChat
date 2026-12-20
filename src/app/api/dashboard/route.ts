@@ -1,12 +1,12 @@
 import { NextResponse } from "next/server";
 import { getSessionUser } from "@/lib/auth";
-import { readDb } from "@/lib/db";
+import { readDbAsync } from "@/lib/db";
 
 export async function GET() {
   const user = await getSessionUser();
   if (!user) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
 
-  const db = readDb();
+  const db = await readDbAsync();
   const tid = user.tenantId;
 
   const stores = db.stores.filter((s) => s.tenantId === tid);

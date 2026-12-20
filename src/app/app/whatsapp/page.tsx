@@ -691,6 +691,9 @@ export default function WhatsAppAppPage() {
                     </div>
                   </div>
                   <p className="mt-1.5 text-xs text-slate-600">{job.body}</p>
+                  {job.lastError && (
+                    <p className="mt-1 text-[11px] font-medium text-red-600">{job.lastError}</p>
+                  )}
                 </div>
               ))
             )}

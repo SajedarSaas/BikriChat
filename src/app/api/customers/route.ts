@@ -1,11 +1,11 @@
 import { NextResponse } from "next/server";
 import { getSessionUser } from "@/lib/auth";
-import { appendAuditLog, generateId, readDb, writeDb } from "@/lib/db";
+import { appendAuditLog, generateId, readDbAsync, writeDbAsync } from "@/lib/db";
 
 export async function GET() {
   const user = await getSessionUser();
   if (!user) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
-  const db = readDb();
+  const db = await readDbAsync();
   const customers = db.customers.filter((c) => c.tenantId === user.tenantId);
   return NextResponse.json({ customers });
 }
@@ -19,7 +19,7 @@ export async function POST(req: Request) {
 
     // Support adding an order to an existing customer
     if (body.action === "add_order" && body.customerId) {
-      const db = readDb();
+      const db = await readDbAsync();
       const customer = db.customers.find(
         (c) => c.id === body.customerId && c.tenantId === user.tenantId
       );
@@ -35,7 +35,7 @@ export async function POST(req: Request) {
         createdAt: new Date().toISOString(),
       };
       customer.orders.unshift(order);
-      writeDb(db);
+      await writeDbAsync(db);
       return NextResponse.json({ customer }, { status: 201 });
     }
 
@@ -57,7 +57,7 @@ export async function POST(req: Request) {
       return NextResponse.json({ error: "First name and phone number are required." }, { status: 400 });
     }
 
-    const db = readDb();
+    const db = await readDbAsync();
     const now = new Date().toISOString();
     const customer = {
       id: generateId("cus"),
@@ -96,7 +96,7 @@ export async function POST(req: Request) {
       details: `Added customer ${firstName} ${lastName} (${phone})`,
     });
 
-    writeDb(db);
+    await writeDbAsync(db);
     return NextResponse.json({ customer }, { status: 201 });
   } catch {
     return NextResponse.json({ error: "Invalid customer data." }, { status: 400 });
@@ -111,7 +111,7 @@ export async function DELETE(req: Request) {
   const id = searchParams.get("id");
   if (!id) return NextResponse.json({ error: "Missing customer id" }, { status: 400 });
 
-  const db = readDb();
+  const db = await readDbAsync();
   const target = db.customers.find((c) => c.id === id && c.tenantId === user.tenantId);
   if (!target) return NextResponse.json({ error: "Customer not found" }, { status: 404 });
 
@@ -123,6 +123,6 @@ export async function DELETE(req: Request) {
     action: "customer.deleted_gdpr",
     details: `Deleted customer profile ${target.id} (${target.phone}) per GDPR/KVKK workflow`,
   });
-  writeDb(db);
+  await writeDbAsync(db);
   return NextResponse.json({ ok: true });
 }

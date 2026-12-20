@@ -1,7 +1,7 @@
 import React from "react";
 import { redirect } from "next/navigation";
 import { getSessionUser, sanitizeUser } from "@/lib/auth";
-import { readDb } from "@/lib/db";
+import { readDbAsync } from "@/lib/db";
 import { AppShell } from "@/components/AppShell";
 
 export default async function DashboardLayout({
@@ -13,7 +13,7 @@ export default async function DashboardLayout({
   if (!user) {
     redirect("/login");
   }
-  const db = readDb();
+  const db = await readDbAsync();
   const tenant = db.tenants.find((t) => t.id === user.tenantId);
 
   return (

@@ -1,7 +1,7 @@
 import React from "react";
 import type { Metadata } from "next";
 import { Users } from "lucide-react";
-import { readDb } from "@/lib/db";
+import { readDbAsync } from "@/lib/db";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 
@@ -12,8 +12,8 @@ export const metadata: Metadata = {
   description: "Case studies and merchant results powered by BikriChat.",
 };
 
-export default function CustomerStoriesPage() {
-  const db = readDb();
+export default async function CustomerStoriesPage() {
+  const db = await readDbAsync();
   const stories = db.customerStories.filter((s) => s.published);
 
   return (

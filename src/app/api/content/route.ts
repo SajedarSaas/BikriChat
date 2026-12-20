@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import { getSessionUser } from "@/lib/auth";
-import { generateId, readDb, writeDb } from "@/lib/db";
+import { generateId, readDbAsync, writeDbAsync } from "@/lib/db";
 
 function slugify(input: string): string {
   return input
@@ -13,7 +13,7 @@ function slugify(input: string): string {
 export async function GET(req: Request) {
   const { searchParams } = new URL(req.url);
   const includeDrafts = searchParams.get("all") === "1";
-  const db = readDb();
+  const db = await readDbAsync();
 
   let allowDrafts = false;
   if (includeDrafts) {
@@ -39,7 +39,7 @@ export async function POST(req: Request) {
 
   try {
     const body = await req.json();
-    const db = readDb();
+    const db = await readDbAsync();
     const now = new Date().toISOString();
 
     if (body.type === "blog") {
@@ -61,7 +61,7 @@ export async function POST(req: Request) {
         createdAt: now,
       };
       db.blogPosts.unshift(post);
-      writeDb(db);
+      await writeDbAsync(db);
       return NextResponse.json({ post }, { status: 201 });
     }
 
@@ -86,7 +86,7 @@ export async function POST(req: Request) {
         createdAt: now,
       };
       db.customerStories.unshift(story);
-      writeDb(db);
+      await writeDbAsync(db);
       return NextResponse.json({ story }, { status: 201 });
     }
 
@@ -104,12 +104,12 @@ export async function DELETE(req: Request) {
   const { searchParams } = new URL(req.url);
   const type = searchParams.get("type");
   const id = searchParams.get("id");
-  const db = readDb();
+  const db = await readDbAsync();
   if (type === "blog") {
     db.blogPosts = db.blogPosts.filter((p) => p.id !== id);
   } else if (type === "story") {
     db.customerStories = db.customerStories.filter((s) => s.id !== id);
   }
-  writeDb(db);
+  await writeDbAsync(db);
   return NextResponse.json({ ok: true });
 }

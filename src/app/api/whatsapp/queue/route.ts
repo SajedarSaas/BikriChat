@@ -1,12 +1,12 @@
 import { NextResponse } from "next/server";
 import { getSessionUser } from "@/lib/auth";
-import { evaluateSegment, generateId, readDb, writeDb } from "@/lib/db";
+import { evaluateSegment, generateId, readDbAsync, writeDbAsync } from "@/lib/db";
 import { isWhatsAppConfigured, sendWhatsAppTextMessage } from "@/lib/whatsapp";
 
 export async function GET() {
   const user = await getSessionUser();
   if (!user) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
-  const db = readDb();
+  const db = await readDbAsync();
   const jobs = db.messageJobs.filter((j) => j.tenantId === user.tenantId);
   return NextResponse.json({ jobs });
 }
@@ -17,7 +17,7 @@ export async function POST(req: Request) {
 
   try {
     const body = await req.json();
-    const db = readDb();
+    const db = await readDbAsync();
     const now = new Date().toISOString();
 
     // Support retrying a failed/dead-letter job or recording attribution
@@ -28,7 +28,7 @@ export async function POST(req: Request) {
       job.status = "delivered";
       job.lastError = undefined;
       job.updatedAt = now;
-      writeDb(db);
+      await writeDbAsync(db);
       return NextResponse.json({ job });
     }
 
@@ -38,7 +38,7 @@ export async function POST(req: Request) {
       job.status = "clicked";
       job.attributedRevenue = Number(body.revenue || 0);
       job.updatedAt = now;
-      writeDb(db);
+      await writeDbAsync(db);
       return NextResponse.json({ job });
     }
 
@@ -129,7 +129,7 @@ export async function POST(req: Request) {
       createdJobs.push(job);
     }
 
-    writeDb(db);
+    await writeDbAsync(db);
     return NextResponse.json({ queuedCount: createdJobs.length, jobs: createdJobs }, { status: 201 });
   } catch {
     return NextResponse.json({ error: "Failed to enqueue messages." }, { status: 400 });

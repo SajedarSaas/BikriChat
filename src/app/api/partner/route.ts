@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import { getSessionUser } from "@/lib/auth";
-import { readDb } from "@/lib/db";
+import { readDbAsync } from "@/lib/db";
 
 export async function GET() {
   const user = await getSessionUser();
@@ -9,7 +9,7 @@ export async function GET() {
     return NextResponse.json({ error: "Partner access required." }, { status: 403 });
   }
 
-  const db = readDb();
+  const db = await readDbAsync();
   const referredTenants = db.tenants
     .filter((t) => t.referredByPartnerId === user.id)
     .map((t) => {

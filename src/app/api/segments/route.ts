@@ -4,15 +4,15 @@ import { parseSegmentWithGemini } from "@/lib/ai";
 import {
   evaluateSegment,
   generateId,
-  readDb,
-  writeDb,
+  readDbAsync,
+  writeDbAsync,
 } from "@/lib/db";
 
 export async function GET() {
   const user = await getSessionUser();
   if (!user) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
 
-  const db = readDb();
+  const db = await readDbAsync();
   const customers = db.customers.filter((c) => c.tenantId === user.tenantId);
   const segments = db.segments
     .filter((s) => s.tenantId === user.tenantId)
@@ -44,7 +44,7 @@ export async function POST(req: Request) {
       ? body.rules
       : await parseSegmentWithGemini(naturalLanguageQuery || name);
 
-    const db = readDb();
+    const db = await readDbAsync();
     const segment = {
       id: generateId("seg"),
       tenantId: user.tenantId,
@@ -54,7 +54,7 @@ export async function POST(req: Request) {
       createdAt: new Date().toISOString(),
     };
     db.segments.unshift(segment);
-    writeDb(db);
+    await writeDbAsync(db);
 
     const customers = db.customers.filter((c) => c.tenantId === user.tenantId);
     return NextResponse.json(
@@ -72,8 +72,8 @@ export async function DELETE(req: Request) {
 
   const { searchParams } = new URL(req.url);
   const id = searchParams.get("id");
-  const db = readDb();
+  const db = await readDbAsync();
   db.segments = db.segments.filter((s) => !(s.id === id && s.tenantId === user.tenantId));
-  writeDb(db);
+  await writeDbAsync(db);
   return NextResponse.json({ ok: true });
 }

@@ -1,13 +1,13 @@
 import { NextResponse } from "next/server";
 import { getSessionUser } from "@/lib/auth";
 import { WHATSAPP_MODULES } from "@/lib/catalog";
-import { appendAuditLog, generateId, readDb, writeDb } from "@/lib/db";
+import { appendAuditLog, generateId, readDbAsync, writeDbAsync } from "@/lib/db";
 
 export async function GET() {
   const user = await getSessionUser();
   if (!user) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
 
-  const db = readDb();
+  const db = await readDbAsync();
   const configs = db.whatsappModules.filter((m) => m.tenantId === user.tenantId);
   return NextResponse.json({ configs });
 }
@@ -24,7 +24,7 @@ export async function POST(req: Request) {
       return NextResponse.json({ error: "Unknown WhatsApp module." }, { status: 400 });
     }
 
-    const db = readDb();
+    const db = await readDbAsync();
     const now = new Date().toISOString();
     let config = db.whatsappModules.find(
       (m) => m.tenantId === user.tenantId && m.moduleSlug === moduleSlug
@@ -90,7 +90,7 @@ export async function POST(req: Request) {
       details: `${config.enabled ? "Enabled" : "Disabled"} ${catalogItem.name}`,
     });
 
-    writeDb(db);
+    await writeDbAsync(db);
     return NextResponse.json({ config });
   } catch {
     return NextResponse.json({ error: "Failed to save module configuration." }, { status: 400 });

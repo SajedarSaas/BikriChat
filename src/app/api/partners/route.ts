@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { generateId, readDb, writeDb } from "@/lib/db";
+import { generateId, readDbAsync, writeDbAsync } from "@/lib/db";
 
 export async function POST(req: Request) {
   try {
@@ -18,7 +18,7 @@ export async function POST(req: Request) {
       );
     }
 
-    const db = readDb();
+    const db = await readDbAsync();
     const application = {
       id: generateId("prt"),
       name,
@@ -31,7 +31,7 @@ export async function POST(req: Request) {
       createdAt: new Date().toISOString(),
     };
     db.partnerApplications.unshift(application);
-    writeDb(db);
+    await writeDbAsync(db);
 
     return NextResponse.json({ ok: true, id: application.id }, { status: 201 });
   } catch {

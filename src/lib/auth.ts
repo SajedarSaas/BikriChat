@@ -1,6 +1,6 @@
 import crypto from "crypto";
 import { cookies } from "next/headers";
-import { readDb } from "./db";
+import { readDbAsync } from "./db";
 import { User } from "./types";
 
 const SESSION_COOKIE = "bikrichat_session";
@@ -67,7 +67,7 @@ export async function getSessionUser(): Promise<User | null> {
   if (!token) return null;
   const userId = verifySessionToken(token);
   if (!userId) return null;
-  const db = readDb();
+  const db = await readDbAsync();
   return db.users.find((u) => u.id === userId) ?? null;
 }
 

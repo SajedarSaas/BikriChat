@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { generateId, readDb, writeDb } from "@/lib/db";
+import { generateId, readDbAsync, writeDbAsync } from "@/lib/db";
 import { checkRateLimit, getClientKey } from "@/lib/rateLimit";
 
 export async function POST(req: Request) {
@@ -16,7 +16,7 @@ export async function POST(req: Request) {
       return NextResponse.json({ error: "Phone number or email address is required." }, { status: 400 });
     }
 
-    const db = readDb();
+    const db = await readDbAsync();
     const now = new Date().toISOString();
     const normalized = identifier.toLowerCase();
 
@@ -43,7 +43,7 @@ export async function POST(req: Request) {
       createdAt: now,
     };
     db.consentLogs.unshift(record);
-    writeDb(db);
+    await writeDbAsync(db);
 
     return NextResponse.json({ ok: true, record }, { status: 201 });
   } catch {

@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { generateId, readDb, writeDb } from "@/lib/db";
+import { generateId, readDbAsync, writeDbAsync } from "@/lib/db";
 
 const CORS_HEADERS = {
   "Access-Control-Allow-Origin": "*",
@@ -18,7 +18,7 @@ export async function POST(req: Request) {
     const widgetId = String(body.widgetId || "");
     const eventType = String(body.eventType || "impression");
 
-    const db = readDb();
+    const db = await readDbAsync();
     const store = db.stores.find((s) => s.id === storeId);
     if (!store) {
       return NextResponse.json({ error: "Unknown store" }, { status: 404, headers: CORS_HEADERS });
@@ -76,7 +76,7 @@ export async function POST(req: Request) {
       });
     }
 
-    writeDb(db);
+    await writeDbAsync(db);
     return NextResponse.json({ ok: true }, { headers: CORS_HEADERS });
   } catch {
     return NextResponse.json({ error: "Invalid event" }, { status: 400, headers: CORS_HEADERS });

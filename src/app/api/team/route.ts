@@ -1,11 +1,11 @@
 import { NextResponse } from "next/server";
 import { getSessionUser, hashPassword, sanitizeUser } from "@/lib/auth";
-import { appendAuditLog, generateId, readDb, writeDb } from "@/lib/db";
+import { appendAuditLog, generateId, readDbAsync, writeDbAsync } from "@/lib/db";
 
 export async function GET() {
   const user = await getSessionUser();
   if (!user) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
-  const db = readDb();
+  const db = await readDbAsync();
   const members = db.users
     .filter((u) => u.tenantId === user.tenantId)
     .map(sanitizeUser);
@@ -28,7 +28,7 @@ export async function POST(req: Request) {
 
     if (body.action === "update_retention") {
       const days = Math.max(30, Math.min(3650, Number(body.dataRetentionDays || 365)));
-      const db = readDb();
+      const db = await readDbAsync();
       const tenant = db.tenants.find((t) => t.id === user.tenantId);
       if (tenant) {
         tenant.dataRetentionDays = days;
@@ -39,7 +39,7 @@ export async function POST(req: Request) {
           action: "tenant.retention_updated",
           details: `Updated data retention period to ${days} days`,
         });
-        writeDb(db);
+        await writeDbAsync(db);
       }
       return NextResponse.json({ tenant });
     }
@@ -57,7 +57,7 @@ export async function POST(req: Request) {
       );
     }
 
-    const db = readDb();
+    const db = await readDbAsync();
     if (db.users.some((u) => u.email === email)) {
       return NextResponse.json({ error: "Email is already registered." }, { status: 409 });
     }
@@ -80,7 +80,7 @@ export async function POST(req: Request) {
       action: "team.member_added",
       details: `Added ${email} as ${role}`,
     });
-    writeDb(db);
+    await writeDbAsync(db);
 
     return NextResponse.json({ member: sanitizeUser(member) }, { status: 201 });
   } catch {

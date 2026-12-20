@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { generateId, readDb, writeDb } from "@/lib/db";
+import { generateId, readDbAsync, writeDbAsync } from "@/lib/db";
 import { sendWhatsAppTextMessage } from "@/lib/whatsapp";
 
 /**
@@ -26,7 +26,7 @@ export async function POST(req: Request) {
   try {
     const payload = await req.json();
     const entries = Array.isArray(payload?.entry) ? payload.entry : [];
-    const db = readDb();
+    const db = await readDbAsync();
     const now = new Date().toISOString();
 
     for (const entry of entries) {
@@ -106,7 +106,7 @@ export async function POST(req: Request) {
       }
     }
 
-    writeDb(db);
+    await writeDbAsync(db);
     return NextResponse.json({ ok: true });
   } catch {
     return NextResponse.json({ error: "Invalid webhook payload" }, { status: 400 });

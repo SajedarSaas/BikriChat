@@ -1,11 +1,11 @@
 import { NextResponse } from "next/server";
 import { getSessionUser } from "@/lib/auth";
-import { appendAuditLog, generateId, generateSecret, readDb, writeDb } from "@/lib/db";
+import { appendAuditLog, generateId, generateSecret, readDbAsync, writeDbAsync } from "@/lib/db";
 
 export async function GET() {
   const user = await getSessionUser();
   if (!user) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
-  const db = readDb();
+  const db = await readDbAsync();
   const stores = db.stores.filter((s) => s.tenantId === user.tenantId);
   return NextResponse.json({ stores });
 }
@@ -27,7 +27,7 @@ export async function POST(req: Request) {
       return NextResponse.json({ error: "Store name and domain are required." }, { status: 400 });
     }
 
-    const db = readDb();
+    const db = await readDbAsync();
     const store = {
       id: generateId("str"),
       tenantId: user.tenantId,
@@ -49,7 +49,7 @@ export async function POST(req: Request) {
       action: "store.created",
       details: `Connected store ${name} (${domain})`,
     });
-    writeDb(db);
+    await writeDbAsync(db);
 
     return NextResponse.json({ store }, { status: 201 });
   } catch {
@@ -65,7 +65,7 @@ export async function DELETE(req: Request) {
   const id = searchParams.get("id");
   if (!id) return NextResponse.json({ error: "Missing store id" }, { status: 400 });
 
-  const db = readDb();
+  const db = await readDbAsync();
   const before = db.stores.length;
   db.stores = db.stores.filter((s) => !(s.id === id && s.tenantId === user.tenantId));
   if (db.stores.length === before) {
@@ -79,6 +79,6 @@ export async function DELETE(req: Request) {
     action: "store.deleted",
     details: `Removed store ${id}`,
   });
-  writeDb(db);
+  await writeDbAsync(db);
   return NextResponse.json({ ok: true });
 }

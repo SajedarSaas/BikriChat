@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { generateId, readDb, writeDb } from "@/lib/db";
+import { generateId, readDbAsync, writeDbAsync } from "@/lib/db";
 
 /**
  * Idempotent store & inbound WhatsApp webhook endpoint.
@@ -11,7 +11,7 @@ export async function POST(req: Request) {
     const secret = req.headers.get("x-bikrichat-webhook-secret") || "";
     const idempotencyKey = req.headers.get("x-idempotency-key") || "";
 
-    const db = readDb();
+    const db = await readDbAsync();
     const store = db.stores.find((s) => s.id === storeId && s.webhookSecret === secret);
     if (!store) {
       return NextResponse.json({ error: "Invalid store credentials." }, { status: 401 });
@@ -54,7 +54,7 @@ export async function POST(req: Request) {
           evidence: `Inbound keyword "${text}" received via webhook`,
           createdAt: now,
         });
-        writeDb(db);
+        await writeDbAsync(db);
         return NextResponse.json({ ok: true, optedOut: true });
       }
 
@@ -82,7 +82,7 @@ export async function POST(req: Request) {
             createdAt: now,
             updatedAt: now,
           });
-          writeDb(db);
+          await writeDbAsync(db);
           return NextResponse.json({
             ok: true,
             routed: true,
@@ -132,7 +132,7 @@ export async function POST(req: Request) {
       }
     }
 
-    writeDb(db);
+    await writeDbAsync(db);
     return NextResponse.json({ ok: true, event: eventType });
   } catch {
     return NextResponse.json({ error: "Webhook processing failed." }, { status: 400 });

@@ -38,32 +38,34 @@ function createEmptyDb(): DatabaseSchema {
 }
 
 export function readDb(): DatabaseSchema {
-  if (!fs.existsSync(DATA_DIR)) {
-    fs.mkdirSync(DATA_DIR, { recursive: true });
-  }
-  if (!fs.existsSync(DB_PATH)) {
-    const empty = createEmptyDb();
-    fs.writeFileSync(DB_PATH, JSON.stringify(empty, null, 2), "utf-8");
-    return empty;
-  }
   try {
+    if (!fs.existsSync(DATA_DIR)) {
+      fs.mkdirSync(DATA_DIR, { recursive: true });
+    }
+    if (!fs.existsSync(DB_PATH)) {
+      const empty = createEmptyDb();
+      fs.writeFileSync(DB_PATH, JSON.stringify(empty, null, 2), "utf-8");
+      return empty;
+    }
     const raw = fs.readFileSync(DB_PATH, "utf-8");
     const parsed = JSON.parse(raw) as Partial<DatabaseSchema>;
     return { ...createEmptyDb(), ...parsed };
   } catch {
-    const empty = createEmptyDb();
-    fs.writeFileSync(DB_PATH, JSON.stringify(empty, null, 2), "utf-8");
-    return empty;
+    return createEmptyDb();
   }
 }
 
 export function writeDb(db: DatabaseSchema): void {
-  if (!fs.existsSync(DATA_DIR)) {
-    fs.mkdirSync(DATA_DIR, { recursive: true });
+  try {
+    if (!fs.existsSync(DATA_DIR)) {
+      fs.mkdirSync(DATA_DIR, { recursive: true });
+    }
+    const tmpPath = `${DB_PATH}.${process.pid}.${Date.now()}.tmp`;
+    fs.writeFileSync(tmpPath, JSON.stringify(db, null, 2), "utf-8");
+    fs.renameSync(tmpPath, DB_PATH);
+  } catch {
+    // Ignore read-only filesystem errors on serverless platforms (e.g. Vercel)
   }
-  const tmpPath = `${DB_PATH}.${process.pid}.${Date.now()}.tmp`;
-  fs.writeFileSync(tmpPath, JSON.stringify(db, null, 2), "utf-8");
-  fs.renameSync(tmpPath, DB_PATH);
 
   // Sync to Neon Postgres asynchronously when DATABASE_URL is configured
   const sql = getNeonClient();

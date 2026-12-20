@@ -1,11 +1,11 @@
 import { NextResponse } from "next/server";
 import { getSessionUser } from "@/lib/auth";
-import { generateId, readDb, writeDb } from "@/lib/db";
+import { generateId, readDbAsync, writeDbAsync } from "@/lib/db";
 
 export async function GET() {
   const user = await getSessionUser();
   if (!user) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
-  const db = readDb();
+  const db = await readDbAsync();
   const logs = db.consentLogs.filter(
     (l) => !l.tenantId || l.tenantId === user.tenantId
   );
@@ -27,7 +27,7 @@ export async function POST(req: Request) {
       return NextResponse.json({ error: "Identifier is required." }, { status: 400 });
     }
 
-    const db = readDb();
+    const db = await readDbAsync();
     const now = new Date().toISOString();
     const record = {
       id: generateId("cns"),
@@ -40,7 +40,7 @@ export async function POST(req: Request) {
       createdAt: now,
     };
     db.consentLogs.unshift(record);
-    writeDb(db);
+    await writeDbAsync(db);
     return NextResponse.json({ record }, { status: 201 });
   } catch {
     return NextResponse.json({ error: "Invalid request." }, { status: 400 });

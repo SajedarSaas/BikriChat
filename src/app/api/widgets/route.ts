@@ -1,12 +1,12 @@
 import { NextResponse } from "next/server";
 import { getSessionUser } from "@/lib/auth";
 import { ONSITE_MODULES } from "@/lib/catalog";
-import { appendAuditLog, generateId, readDb, writeDb } from "@/lib/db";
+import { appendAuditLog, generateId, readDbAsync, writeDbAsync } from "@/lib/db";
 
 export async function GET() {
   const user = await getSessionUser();
   if (!user) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
-  const db = readDb();
+  const db = await readDbAsync();
   const widgets = db.widgets.filter((w) => w.tenantId === user.tenantId);
   const surveyResponses = db.surveyResponses.filter((r) => r.tenantId === user.tenantId).slice(0, 50);
   return NextResponse.json({ widgets, surveyResponses });
@@ -24,7 +24,7 @@ export async function POST(req: Request) {
       return NextResponse.json({ error: "Unknown on-site widget module." }, { status: 400 });
     }
 
-    const db = readDb();
+    const db = await readDbAsync();
     const now = new Date().toISOString();
     let widget = db.widgets.find(
       (w) => w.tenantId === user.tenantId && w.widgetSlug === widgetSlug
@@ -110,7 +110,7 @@ export async function POST(req: Request) {
       details: `${widget.enabled ? "Enabled" : "Disabled"} widget ${catalogItem.name}`,
     });
 
-    writeDb(db);
+    await writeDbAsync(db);
     return NextResponse.json({ widget });
   } catch {
     return NextResponse.json({ error: "Failed to save widget." }, { status: 400 });

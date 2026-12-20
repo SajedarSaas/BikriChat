@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { readDb } from "@/lib/db";
+import { readDbAsync } from "@/lib/db";
 
 /**
  * Lightweight, asynchronous embeddable JavaScript snippet for any storefront.
@@ -18,7 +18,7 @@ export async function GET(req: Request) {
   const { searchParams, origin } = new URL(req.url);
   const storeId = searchParams.get("storeId") || "";
 
-  const db = readDb();
+  const db = await readDbAsync();
   const store = db.stores.find((s) => s.id === storeId);
   const activeWidgets = store
     ? db.widgets.filter((w) => w.tenantId === store.tenantId && w.enabled)

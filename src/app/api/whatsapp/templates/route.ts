@@ -1,12 +1,12 @@
 import { NextResponse } from "next/server";
 import { getSessionUser } from "@/lib/auth";
-import { appendAuditLog, generateId, readDb, writeDb } from "@/lib/db";
+import { appendAuditLog, generateId, readDbAsync, writeDbAsync } from "@/lib/db";
 import { LocaleCode } from "@/lib/types";
 
 export async function GET() {
   const user = await getSessionUser();
   if (!user) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
-  const db = readDb();
+  const db = await readDbAsync();
   const templates = db.templates.filter((t) => t.tenantId === user.tenantId);
   return NextResponse.json({ templates });
 }
@@ -23,7 +23,7 @@ export async function POST(req: Request) {
       return NextResponse.json({ error: "Template name and body are required." }, { status: 400 });
     }
 
-    const db = readDb();
+    const db = await readDbAsync();
     const now = new Date().toISOString();
     const template = {
       id: generateId("tpl"),
@@ -54,7 +54,7 @@ export async function POST(req: Request) {
       action: "template.created",
       details: `Created template "${name}" (${template.status})`,
     });
-    writeDb(db);
+    await writeDbAsync(db);
 
     return NextResponse.json({ template }, { status: 201 });
   } catch {
@@ -67,8 +67,8 @@ export async function DELETE(req: Request) {
   if (!user) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
   const { searchParams } = new URL(req.url);
   const id = searchParams.get("id");
-  const db = readDb();
+  const db = await readDbAsync();
   db.templates = db.templates.filter((t) => !(t.id === id && t.tenantId === user.tenantId));
-  writeDb(db);
+  await writeDbAsync(db);
   return NextResponse.json({ ok: true });
 }

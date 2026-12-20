@@ -1,12 +1,12 @@
 import { NextResponse } from "next/server";
 import { getSessionUser } from "@/lib/auth";
 import { ALL_SOLUTIONS } from "@/lib/catalog";
-import { appendAuditLog, generateId, readDb, writeDb } from "@/lib/db";
+import { appendAuditLog, generateId, readDbAsync, writeDbAsync } from "@/lib/db";
 
 export async function GET() {
   const user = await getSessionUser();
   if (!user) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
-  const db = readDb();
+  const db = await readDbAsync();
   const subscriptions = db.subscriptions.filter((s) => s.tenantId === user.tenantId);
   const invoices = db.invoices.filter((i) => i.tenantId === user.tenantId);
   return NextResponse.json({ subscriptions, invoices });
@@ -24,7 +24,7 @@ export async function POST(req: Request) {
     const item = ALL_SOLUTIONS.find((s) => s.slug === moduleSlug);
     if (!item) return NextResponse.json({ error: "Unknown module" }, { status: 400 });
 
-    const db = readDb();
+    const db = await readDbAsync();
     const now = new Date().toISOString();
     let sub = db.subscriptions.find(
       (s) => s.tenantId === user.tenantId && s.moduleSlug === moduleSlug
@@ -77,7 +77,7 @@ export async function POST(req: Request) {
       });
     }
 
-    writeDb(db);
+    await writeDbAsync(db);
     return NextResponse.json({ subscription: sub });
   } catch {
     return NextResponse.json({ error: "Failed to update billing." }, { status: 400 });

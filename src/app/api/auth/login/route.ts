@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { appendAuditLog, readDb, writeDb } from "@/lib/db";
+import { appendAuditLog, readDbAsync, writeDbAsync } from "@/lib/db";
 import { sanitizeUser, setSessionCookie, verifyPassword } from "@/lib/auth";
 import { checkRateLimit, getClientKey } from "@/lib/rateLimit";
 
@@ -12,7 +12,7 @@ export async function POST(req: Request) {
     const email = String(body.email || "").trim().toLowerCase();
     const password = String(body.password || "");
 
-    const db = readDb();
+    const db = await readDbAsync();
     const user = db.users.find((u) => u.email === email);
     if (!user || !verifyPassword(password, user.passwordHash)) {
       return NextResponse.json({ error: "Invalid email or password." }, { status: 401 });
@@ -25,7 +25,7 @@ export async function POST(req: Request) {
       action: "account.login",
       details: `Signed in from web dashboard`,
     });
-    writeDb(db);
+    await writeDbAsync(db);
 
     await setSessionCookie(user.id);
     return NextResponse.json({ user: sanitizeUser(user) });
