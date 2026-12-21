@@ -9,11 +9,17 @@ export async function POST(req: Request) {
   try {
     const body = await req.json();
     const identifier = String(body.identifier || "").trim();
-    const channel = (body.channel || "whatsapp") as "whatsapp" | "email" | "sms" | "all";
+    const channel = (body.channel || "messenger") as
+      | "messenger"
+      | "instagram"
+      | "whatsapp"
+      | "email"
+      | "sms"
+      | "all";
     const status = (body.status || "opted_out") as "opted_in" | "opted_out";
 
     if (!identifier) {
-      return NextResponse.json({ error: "Phone number or email address is required." }, { status: 400 });
+      return NextResponse.json({ error: "Phone, email, or Messenger/IG ID is required." }, { status: 400 });
     }
 
     const db = await readDbAsync();
@@ -22,7 +28,18 @@ export async function POST(req: Request) {
 
     // Update any matching customer records across tenants
     for (const c of db.customers) {
-      if (c.email.toLowerCase() === normalized || c.phone.replace(/\s+/g, "") === identifier.replace(/\s+/g, "")) {
+      if (
+        c.email.toLowerCase() === normalized ||
+        c.phone.replace(/\s+/g, "") === identifier.replace(/\s+/g, "") ||
+        c.messengerId === identifier ||
+        c.instagramId === identifier
+      ) {
+        if (channel === "messenger" || channel === "all") {
+          c.messengerConsent = status === "opted_in";
+        }
+        if (channel === "instagram" || channel === "all") {
+          c.instagramConsent = status === "opted_in";
+        }
         if (channel === "whatsapp" || channel === "all") {
           c.whatsappConsent = status === "opted_in";
         }

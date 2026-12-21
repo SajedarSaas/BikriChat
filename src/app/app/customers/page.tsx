@@ -12,8 +12,12 @@ export default function CustomersAppPage() {
     lastName: "",
     email: "",
     phone: "",
+    messengerId: "",
+    instagramId: "",
     birthday: "",
     tags: "",
+    messengerConsent: true,
+    instagramConsent: true,
     whatsappConsent: true,
     emailConsent: false,
   });
@@ -45,8 +49,12 @@ export default function CustomersAppPage() {
       lastName: "",
       email: "",
       phone: "",
+      messengerId: "",
+      instagramId: "",
       birthday: "",
       tags: "",
+      messengerConsent: true,
+      instagramConsent: true,
       whatsappConsent: true,
       emailConsent: false,
     });
@@ -172,10 +180,21 @@ export default function CustomersAppPage() {
             className="rounded-xl border border-slate-300 px-3 py-2 text-sm"
           />
           <input
-            required
             value={form.phone}
             onChange={(e) => setForm({ ...form, phone: e.target.value })}
-            placeholder="WhatsApp Phone *"
+            placeholder="WhatsApp Phone"
+            className="rounded-xl border border-slate-300 px-3 py-2 text-sm"
+          />
+          <input
+            value={form.messengerId}
+            onChange={(e) => setForm({ ...form, messengerId: e.target.value })}
+            placeholder="Messenger PSID"
+            className="rounded-xl border border-slate-300 px-3 py-2 text-sm"
+          />
+          <input
+            value={form.instagramId}
+            onChange={(e) => setForm({ ...form, instagramId: e.target.value })}
+            placeholder="Instagram IGSID"
             className="rounded-xl border border-slate-300 px-3 py-2 text-sm"
           />
           <input
@@ -183,18 +202,6 @@ export default function CustomersAppPage() {
             value={form.email}
             onChange={(e) => setForm({ ...form, email: e.target.value })}
             placeholder="Email"
-            className="rounded-xl border border-slate-300 px-3 py-2 text-sm"
-          />
-          <input
-            type="date"
-            value={form.birthday}
-            onChange={(e) => setForm({ ...form, birthday: e.target.value })}
-            className="rounded-xl border border-slate-300 px-3 py-2 text-sm"
-          />
-          <input
-            value={form.tags}
-            onChange={(e) => setForm({ ...form, tags: e.target.value })}
-            placeholder="Tags (vip, repeat)"
             className="rounded-xl border border-slate-300 px-3 py-2 text-sm"
           />
         </div>
@@ -257,7 +264,9 @@ export default function CustomersAppPage() {
                       {c.birthday && <div className="text-[10px] font-normal text-slate-500">DOB: {c.birthday}</div>}
                     </td>
                     <td className="py-3 text-slate-600">
-                      <div>{c.phone}</div>
+                      {c.messengerId && <div className="font-semibold text-blue-700">FB: {c.messengerId}</div>}
+                      {c.instagramId && <div className="font-semibold text-pink-700">IG: {c.instagramId}</div>}
+                      <div>{c.phone || "—"}</div>
                       <div className="text-[10px] text-slate-400">{c.email || "—"}</div>
                     </td>
                     <td className="py-3">

@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import { neon } from "@neondatabase/serverless";
-import { isWhatsAppConfigured } from "@/lib/whatsapp";
+import { getConfiguredChannels } from "@/lib/metaMessaging";
 
 export async function GET() {
   let postgres = "not_configured";
@@ -15,6 +15,8 @@ export async function GET() {
     }
   }
 
+  const channels = getConfiguredChannels();
+
   return NextResponse.json({
     ok: true,
     integrations: {
@@ -24,7 +26,10 @@ export async function GET() {
           process.env.S3_BUCKET?.trim() &&
           process.env.S3_ACCESS_KEY_ID?.trim()
       ),
-      whatsappCloudApi: isWhatsAppConfigured(),
+      messenger: channels.messenger,
+      instagram: channels.instagram,
+      whatsappCloudApi: channels.whatsapp,
+      channelPriority: channels.priority,
     },
   });
 }

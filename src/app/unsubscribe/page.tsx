@@ -7,7 +7,9 @@ import { Footer } from "@/components/Footer";
 
 export default function UnsubscribePage() {
   const [identifier, setIdentifier] = useState("");
-  const [channel, setChannel] = useState<"whatsapp" | "email" | "sms" | "all">("whatsapp");
+  const [channel, setChannel] = useState<
+    "messenger" | "instagram" | "whatsapp" | "email" | "sms" | "all"
+  >("messenger");
   const [status, setStatus] = useState<"opted_out" | "opted_in">("opted_out");
   const [loading, setLoading] = useState(false);
   const [saved, setSaved] = useState(false);
@@ -83,9 +85,21 @@ export default function UnsubscribePage() {
                 <label className="mb-1 block text-xs font-semibold text-slate-700">Channel</label>
                 <select
                   value={channel}
-                  onChange={(e) => setChannel(e.target.value as "whatsapp" | "email" | "sms" | "all")}
+                  onChange={(e) =>
+                    setChannel(
+                      e.target.value as
+                        | "messenger"
+                        | "instagram"
+                        | "whatsapp"
+                        | "email"
+                        | "sms"
+                        | "all"
+                    )
+                  }
                   className="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm"
                 >
+                  <option value="messenger">Facebook Messenger</option>
+                  <option value="instagram">Instagram DM</option>
                   <option value="whatsapp">WhatsApp Messages</option>
                   <option value="email">Email Messages</option>
                   <option value="sms">SMS Messages</option>

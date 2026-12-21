@@ -1,14 +1,19 @@
 import { NextResponse } from "next/server";
 import { getSessionUser } from "@/lib/auth";
 import { evaluateSegment, generateId, readDbAsync, writeDbAsync } from "@/lib/db";
-import { isWhatsAppConfigured, sendWhatsAppTextMessage } from "@/lib/whatsapp";
+import {
+  CHANNEL_PRIORITY,
+  getConfiguredChannels,
+  sendChannelMessage,
+} from "@/lib/metaMessaging";
+import { Customer, MessagingChannel } from "@/lib/types";
 
 export async function GET() {
   const user = await getSessionUser();
   if (!user) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
   const db = await readDbAsync();
   const jobs = db.messageJobs.filter((j) => j.tenantId === user.tenantId);
-  return NextResponse.json({ jobs });
+  return NextResponse.json({ jobs, channels: getConfiguredChannels() });
 }
 
 export async function POST(req: Request) {
@@ -43,30 +48,23 @@ export async function POST(req: Request) {
     }
 
     const moduleSlug = String(body.moduleSlug || "bulk-messaging");
+    const requestedChannel = String(body.channel || "auto") as "auto" | MessagingChannel;
     const messageBody = String(body.body || "").trim();
     if (!messageBody) {
       return NextResponse.json({ error: "Message content is required." }, { status: 400 });
     }
 
     const tenantCustomers = db.customers.filter((c) => c.tenantId === user.tenantId);
-    let recipients = tenantCustomers.filter((c) => c.whatsappConsent);
+    let recipients: Customer[] = [];
 
-    if (body.segmentId) {
-      const segment = db.segments.find(
-        (s) => s.id === body.segmentId && s.tenantId === user.tenantId
+    if (body.recipientPhone) {
+      const targetId = String(body.recipientPhone).trim();
+      const matched = tenantCustomers.find(
+        (c) =>
+          c.phone === targetId ||
+          c.messengerId === targetId ||
+          c.instagramId === targetId
       );
-      if (segment) {
-        recipients = evaluateSegment(recipients, segment.rules);
-      }
-    } else if (body.recipientPhone) {
-      const phone = String(body.recipientPhone).trim();
-      const matched = tenantCustomers.find((c) => c.phone === phone);
-      if (matched && !matched.whatsappConsent) {
-        return NextResponse.json(
-          { error: "Recipient has opted out of WhatsApp communications." },
-          { status: 403 }
-        );
-      }
       recipients = [
         matched || {
           id: "manual",
@@ -74,7 +72,11 @@ export async function POST(req: Request) {
           firstName: "Customer",
           lastName: "",
           email: "",
-          phone,
+          phone: requestedChannel === "whatsapp" ? targetId : "",
+          messengerId: requestedChannel === "messenger" || requestedChannel === "auto" ? targetId : undefined,
+          instagramId: requestedChannel === "instagram" ? targetId : undefined,
+          messengerConsent: true,
+          instagramConsent: true,
           whatsappConsent: true,
           emailConsent: false,
           consentUpdatedAt: now,
@@ -83,24 +85,74 @@ export async function POST(req: Request) {
           createdAt: now,
         },
       ];
+    } else {
+      recipients = tenantCustomers.filter((c) => {
+        if (requestedChannel === "messenger") return Boolean(c.messengerId && c.messengerConsent !== false);
+        if (requestedChannel === "instagram") return Boolean(c.instagramId && c.instagramConsent !== false);
+        if (requestedChannel === "whatsapp") return Boolean(c.phone && c.whatsappConsent);
+        // Priority Auto: Messenger -> Instagram -> WhatsApp
+        return Boolean(
+          (c.messengerId && c.messengerConsent !== false) ||
+            (c.instagramId && c.instagramConsent !== false) ||
+            (c.phone && c.whatsappConsent)
+        );
+      });
+      if (body.segmentId) {
+        const segment = db.segments.find(
+          (s) => s.id === body.segmentId && s.tenantId === user.tenantId
+        );
+        if (segment) {
+          recipients = evaluateSegment(recipients, segment.rules);
+        }
+      }
     }
 
     if (recipients.length === 0) {
       return NextResponse.json(
-        { error: "No opted-in recipients match this campaign." },
+        { error: "No opted-in recipients match this channel/campaign." },
         { status: 400 }
       );
     }
 
-    const liveEnabled = isWhatsAppConfigured() && body.sendLive !== false;
+    const configured = getConfiguredChannels();
+
+    function resolveChannelAndRecipient(rec: Customer): { channel: MessagingChannel; target: string } {
+      if (requestedChannel !== "auto") {
+        const target =
+          requestedChannel === "messenger"
+            ? rec.messengerId || rec.phone
+            : requestedChannel === "instagram"
+            ? rec.instagramId || rec.phone
+            : rec.phone;
+        return { channel: requestedChannel, target };
+      }
+      // Priority 1: Messenger, Priority 2: Instagram, Priority 3: WhatsApp
+      if (rec.messengerId && rec.messengerConsent !== false && configured.messenger) {
+        return { channel: "messenger", target: rec.messengerId };
+      }
+      if (rec.instagramId && rec.instagramConsent !== false && configured.instagram) {
+        return { channel: "instagram", target: rec.instagramId };
+      }
+      if (rec.phone && rec.whatsappConsent) {
+        return { channel: "whatsapp", target: rec.phone };
+      }
+      for (const ch of CHANNEL_PRIORITY) {
+        if (ch === "messenger" && rec.messengerId) return { channel: "messenger", target: rec.messengerId };
+        if (ch === "instagram" && rec.instagramId) return { channel: "instagram", target: rec.instagramId };
+        if (ch === "whatsapp" && rec.phone) return { channel: "whatsapp", target: rec.phone };
+      }
+      return { channel: "messenger", target: rec.messengerId || rec.instagramId || rec.phone };
+    }
+
     const createdJobs = [];
     for (const rec of recipients) {
+      const { channel, target } = resolveChannelAndRecipient(rec);
       const rendered = messageBody.replace(/\{\{name\}\}/gi, rec.firstName || "there");
       let status: "queued" | "sent" | "failed" = "queued";
       let lastError: string | undefined;
 
-      if (liveEnabled) {
-        const res = await sendWhatsAppTextMessage(rec.phone, rendered);
+      if (body.sendLive !== false && target) {
+        const res = await sendChannelMessage(channel, target, rendered);
         if (res.ok) {
           status = "sent";
         } else if (!res.skipped) {
@@ -113,7 +165,8 @@ export async function POST(req: Request) {
         id: generateId("msg"),
         tenantId: user.tenantId,
         customerId: rec.id === "manual" ? undefined : rec.id,
-        recipientPhone: rec.phone,
+        channel,
+        recipientPhone: target,
         moduleSlug,
         templateId: body.templateId ? String(body.templateId) : undefined,
         body: rendered,

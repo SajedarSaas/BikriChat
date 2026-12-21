@@ -129,7 +129,7 @@ const EN: Dictionary = {
   appNav: {
     dashboard: "Dashboard",
     stores: "Stores & Setup",
-    whatsapp: "WhatsApp Modules",
+    whatsapp: "Messenger, IG & WA",
     widgets: "On-Site Widgets",
     customers: "Customers & Segments",
     consent: "Consent & Compliance",

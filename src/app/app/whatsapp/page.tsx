@@ -43,10 +43,16 @@ export default function WhatsAppAppPage() {
 
   // Bulk / queue composer
   const [sendForm, setSendForm] = useState({
+    channel: "auto",
     moduleSlug: "bulk-messaging",
     segmentId: "",
     recipientPhone: "",
     body: "",
+  });
+  const [channelsStatus, setChannelsStatus] = useState({
+    messenger: false,
+    instagram: false,
+    whatsapp: false,
   });
   const [sendStatus, setSendStatus] = useState("");
 
@@ -62,6 +68,7 @@ export default function WhatsAppAppPage() {
     setFlowRules(cf?.chatFlowRules || []);
     setTemplates(tRes.templates || []);
     setJobs(qRes.jobs || []);
+    if (qRes.channels) setChannelsStatus(qRes.channels);
     setSegments(sRes.segments || []);
   }
 
@@ -151,9 +158,11 @@ export default function WhatsAppAppPage() {
     <div className="space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-extrabold text-slate-950">WhatsApp Automation</h1>
+          <h1 className="text-2xl font-extrabold text-slate-950">
+            Messaging Automation (Messenger, Instagram &amp; WhatsApp)
+          </h1>
           <p className="mt-1 text-sm text-slate-600">
-            Configure all 13 WhatsApp modules, manage rich templates, and monitor queued message jobs.
+            Channel priority: <strong>1. Facebook Messenger</strong> → <strong>2. Instagram DM</strong> → <strong>3. WhatsApp</strong>.
           </p>
         </div>
 
@@ -177,6 +186,47 @@ export default function WhatsAppAppPage() {
             </button>
           ))}
         </div>
+      </div>
+
+      {/* Channel Priority Status Strip */}
+      <div className="grid gap-3 sm:grid-cols-3">
+        {[
+          {
+            rank: "Priority #1",
+            name: "Facebook Messenger",
+            ok: channelsStatus.messenger,
+            hint: "Webhook: /api/webhooks/meta",
+          },
+          {
+            rank: "Priority #2",
+            name: "Instagram DM",
+            ok: channelsStatus.instagram,
+            hint: "Webhook: /api/webhooks/meta",
+          },
+          {
+            rank: "Priority #3",
+            name: "WhatsApp Cloud API",
+            ok: channelsStatus.whatsapp,
+            hint: "Webhook: /api/webhooks/whatsapp",
+          },
+        ].map((ch) => (
+          <div key={ch.name} className="flex items-center justify-between rounded-2xl border border-slate-200 bg-white px-4 py-3">
+            <div>
+              <div className="text-[10px] font-bold uppercase tracking-wider text-slate-400">
+                {ch.rank}
+              </div>
+              <div className="text-xs font-bold text-slate-900">{ch.name}</div>
+              <div className="text-[10px] text-slate-500">{ch.hint}</div>
+            </div>
+            <span
+              className={`rounded-full px-2.5 py-0.5 text-[10px] font-bold ${
+                ch.ok ? "bg-emerald-100 text-emerald-800" : "bg-amber-100 text-amber-800"
+              }`}
+            >
+              {ch.ok ? "Connected" : "Needs Env Keys"}
+            </span>
+          </div>
+        ))}
       </div>
 
       {/* TAB 1: MODULES */}
@@ -329,7 +379,7 @@ export default function WhatsAppAppPage() {
                 <input
                   value={newRule.keyword}
                   onChange={(e) => setNewRule({ ...newRule, keyword: e.target.value })}
-                  placeholder="e.g. shipping, refund, size, track"
+                  placeholder='e.g. hi, hello, hey  (or "*" for all messages)'
                   className="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm"
                 />
               </div>
@@ -402,7 +452,16 @@ export default function WhatsAppAppPage() {
                       setFlowTestResult("Compliance Match: Customer opted out immediately.");
                       return;
                     }
-                    const hit = flowRules.find((r) => lower.includes(r.keyword.toLowerCase()));
+                    const hit =
+                      flowRules.find((r) => {
+                        const kw = r.keyword.trim();
+                        if (!kw || kw === "*") return false;
+                        return kw
+                          .split(",")
+                          .map((k) => k.trim().toLowerCase())
+                          .filter(Boolean)
+                          .some((k) => lower.includes(k));
+                      }) || flowRules.find((r) => r.keyword.trim() === "*");
                     setFlowTestResult(
                       hit
                         ? `Matched "${hit.keyword}" → Routed to ${hit.routeTo || "Bot"}: "${hit.reply}"`
@@ -601,6 +660,19 @@ export default function WhatsAppAppPage() {
           <form onSubmit={enqueueMessage} className="space-y-4 rounded-2xl border border-slate-200 bg-white p-6 lg:col-span-5">
             <h2 className="text-sm font-bold text-slate-900">Enqueue Campaign / Test Message</h2>
             <div>
+              <label className="mb-1 block text-xs font-semibold text-slate-700">Channel Priority</label>
+              <select
+                value={sendForm.channel}
+                onChange={(e) => setSendForm({ ...sendForm, channel: e.target.value })}
+                className="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm"
+              >
+                <option value="auto">Auto (1. Messenger → 2. Instagram → 3. WhatsApp)</option>
+                <option value="messenger">Facebook Messenger (Priority #1)</option>
+                <option value="instagram">Instagram DM (Priority #2)</option>
+                <option value="whatsapp">WhatsApp (Priority #3)</option>
+              </select>
+            </div>
+            <div>
               <label className="mb-1 block text-xs font-semibold text-slate-700">Module</label>
               <select
                 value={sendForm.moduleSlug}
@@ -630,12 +702,14 @@ export default function WhatsAppAppPage() {
               </select>
             </div>
             <div>
-              <label className="mb-1 block text-xs font-semibold text-slate-700">Single Recipient Phone (optional)</label>
+              <label className="mb-1 block text-xs font-semibold text-slate-700">
+                Single Recipient ID (Messenger PSID, Instagram ID, or Phone)
+              </label>
               <input
                 value={sendForm.recipientPhone}
                 onChange={(e) => setSendForm({ ...sendForm, recipientPhone: e.target.value })}
                 className="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm"
-                placeholder="+15551234567"
+                placeholder="PSID / IGSID / +9779816384670"
               />
             </div>
             <div>
@@ -675,6 +749,9 @@ export default function WhatsAppAppPage() {
                 <div key={job.id} className="rounded-2xl border border-slate-200 bg-white p-4">
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <div className="text-xs font-bold text-slate-900">
+                      <span className="me-1.5 rounded bg-slate-900 px-1.5 py-0.5 text-[10px] uppercase text-white">
+                        {job.channel || "whatsapp"}
+                      </span>
                       {job.recipientPhone} · <span className="text-emerald-700">{job.moduleSlug}</span>
                     </div>
                     <div className="flex items-center gap-2">

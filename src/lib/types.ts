@@ -1,5 +1,7 @@
 export type UserRole = "merchant_admin" | "merchant_member" | "partner" | "super_admin";
 
+export type MessagingChannel = "messenger" | "instagram" | "whatsapp";
+
 export type LocaleCode =
   | "en"
   | "tr"
@@ -63,7 +65,11 @@ export interface Customer {
   lastName: string;
   email: string;
   phone: string;
+  messengerId?: string;
+  instagramId?: string;
   birthday?: string;
+  messengerConsent?: boolean;
+  instagramConsent?: boolean;
   whatsappConsent: boolean;
   emailConsent: boolean;
   consentUpdatedAt: string;
@@ -125,6 +131,7 @@ export interface MessageJob {
   tenantId: string;
   storeId?: string;
   customerId?: string;
+  channel?: MessagingChannel;
   recipientPhone: string;
   moduleSlug: string;
   templateId?: string;
@@ -191,8 +198,8 @@ export interface SurveyResponse {
 export interface ConsentLog {
   id: string;
   tenantId?: string;
-  identifier: string; // phone or email
-  channel: "whatsapp" | "email" | "sms" | "all";
+  identifier: string; // phone, email, PSID, or IGSID
+  channel: "messenger" | "instagram" | "whatsapp" | "email" | "sms" | "all";
   status: "opted_in" | "opted_out";
   source: "unsubscribe_page" | "keyword" | "merchant_admin" | "lead_capture" | "contact_form";
   evidence: string;

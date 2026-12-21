@@ -43,7 +43,11 @@ export async function POST(req: Request) {
     const lastName = String(body.lastName || "").trim();
     const email = String(body.email || "").trim().toLowerCase();
     const phone = String(body.phone || "").trim();
+    const messengerId = body.messengerId ? String(body.messengerId).trim() : undefined;
+    const instagramId = body.instagramId ? String(body.instagramId).trim() : undefined;
     const birthday = body.birthday ? String(body.birthday).trim() : undefined;
+    const messengerConsent = body.messengerConsent !== undefined ? Boolean(body.messengerConsent) : Boolean(messengerId);
+    const instagramConsent = body.instagramConsent !== undefined ? Boolean(body.instagramConsent) : Boolean(instagramId);
     const whatsappConsent = Boolean(body.whatsappConsent);
     const emailConsent = Boolean(body.emailConsent);
     const tags = Array.isArray(body.tags)
@@ -53,8 +57,11 @@ export async function POST(req: Request) {
           .map((t) => t.trim())
           .filter(Boolean);
 
-    if (!firstName || !phone) {
-      return NextResponse.json({ error: "First name and phone number are required." }, { status: 400 });
+    if (!firstName || (!phone && !messengerId && !instagramId)) {
+      return NextResponse.json(
+        { error: "First name and at least one contact ID (Messenger PSID, Instagram ID, or Phone) are required." },
+        { status: 400 }
+      );
     }
 
     const db = await readDbAsync();
@@ -67,7 +74,11 @@ export async function POST(req: Request) {
       lastName,
       email,
       phone,
+      messengerId,
+      instagramId,
       birthday,
+      messengerConsent,
+      instagramConsent,
       whatsappConsent,
       emailConsent,
       consentUpdatedAt: now,
@@ -80,9 +91,11 @@ export async function POST(req: Request) {
     db.consentLogs.unshift({
       id: generateId("cns"),
       tenantId: user.tenantId,
-      identifier: phone,
-      channel: "whatsapp",
-      status: whatsappConsent ? "opted_in" : "opted_out",
+      identifier: messengerId || instagramId || phone,
+      channel: messengerId ? "messenger" : instagramId ? "instagram" : "whatsapp",
+      status: (messengerId ? messengerConsent : instagramId ? instagramConsent : whatsappConsent)
+        ? "opted_in"
+        : "opted_out",
       source: "merchant_admin",
       evidence: `Customer added by ${user.email}`,
       createdAt: now,

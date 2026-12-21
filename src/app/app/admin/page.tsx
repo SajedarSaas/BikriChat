@@ -115,23 +115,38 @@ export default function SuperAdminPage() {
             {data.templates.map((t) => (
               <div key={t.id} className="flex flex-wrap items-center justify-between gap-2 rounded-xl bg-slate-50 p-3.5 text-xs">
                 <div>
-                  <div className="font-bold text-slate-900">{t.name} ({t.status})</div>
-                  <div className="text-slate-600">{t.body}</div>
+                  <div className="flex items-center gap-2 font-bold text-slate-900">
+                    <span>{t.name}</span>
+                    <span
+                      className={`rounded-full px-2 py-0.5 text-[10px] font-bold uppercase ${
+                        t.status === "approved"
+                          ? "bg-emerald-100 text-emerald-800"
+                          : t.status === "rejected"
+                          ? "bg-red-100 text-red-700"
+                          : "bg-amber-100 text-amber-800"
+                      }`}
+                    >
+                      {t.status.replace("_", " ")}
+                    </span>
+                  </div>
+                  <div className="mt-1 text-slate-600">{t.body}</div>
                 </div>
                 <div className="flex gap-2">
                   <button
                     type="button"
+                    disabled={t.status === "approved"}
                     onClick={() => updateStatus("template", t.id, "approved")}
-                    className="rounded-lg bg-emerald-600 px-3 py-1 font-bold text-white"
+                    className="rounded-lg bg-emerald-600 px-3 py-1 font-bold text-white disabled:opacity-40"
                   >
-                    Approve
+                    {t.status === "approved" ? "Approved" : "Approve"}
                   </button>
                   <button
                     type="button"
+                    disabled={t.status === "rejected"}
                     onClick={() => updateStatus("template", t.id, "rejected")}
-                    className="rounded-lg border border-red-200 px-3 py-1 font-bold text-red-600"
+                    className="rounded-lg border border-red-200 px-3 py-1 font-bold text-red-600 disabled:opacity-40"
                   >
-                    Reject
+                    {t.status === "rejected" ? "Rejected" : "Reject"}
                   </button>
                 </div>
               </div>
