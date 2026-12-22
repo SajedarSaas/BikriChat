@@ -89,6 +89,25 @@ export async function POST(req: Request) {
           db.customers.unshift(customer);
         }
 
+        const tenantId = customer?.tenantId || db.tenants[0]?.id || "default";
+        const senderName = customer
+          ? `${customer.firstName} ${customer.lastName}`.trim()
+          : `${channel === "messenger" ? "Messenger User" : "Instagram User"} ${senderId.slice(-4)}`;
+
+        // Save inbound message to Live Inbox
+        db.messages.push({
+          id: generateId("cmsg"),
+          tenantId,
+          customerId: customer?.id,
+          channel,
+          senderId,
+          senderName,
+          direction: "inbound",
+          body: textBody,
+          status: "received",
+          createdAt: now,
+        });
+
         // Opt-out keywords
         if (["STOP", "UNSUBSCRIBE", "CANCEL", "OPTOUT"].includes(upper)) {
           if (customer) {
@@ -128,6 +147,20 @@ export async function POST(req: Request) {
           const matched = specificMatch || fallbackMatch;
           if (matched) {
             const sendRes = await sendChannelMessage(channel, senderId, matched.reply);
+            db.messages.push({
+              id: generateId("cmsg"),
+              tenantId: flow.tenantId,
+              customerId: customer?.id,
+              channel,
+              senderId,
+              senderName,
+              direction: "outbound",
+              body: matched.reply,
+              status: sendRes.ok ? "sent" : "failed",
+              replySource: "chat_flow",
+              error: sendRes.error,
+              createdAt: now,
+            });
             db.messageJobs.unshift({
               id: generateId("msg"),
               tenantId: flow.tenantId,

@@ -145,6 +145,21 @@ export interface MessageJob {
   updatedAt: string;
 }
 
+export interface ConversationMessage {
+  id: string;
+  tenantId: string;
+  customerId?: string;
+  channel: MessagingChannel;
+  senderId: string;
+  senderName: string;
+  direction: "inbound" | "outbound";
+  body: string;
+  status: "received" | "sent" | "delivered" | "read" | "failed";
+  replySource?: "manual" | "chat_flow" | "llm" | "campaign";
+  error?: string;
+  createdAt: string;
+}
+
 export interface ConsentLog {
   id: string;
   tenantId?: string;
@@ -246,6 +261,7 @@ export interface DatabaseSchema {
   whatsappModules: WhatsAppModuleConfig[];
   templates: MessageTemplate[];
   messageJobs: MessageJob[];
+  messages: ConversationMessage[];
   consentLogs: ConsentLog[];
   subscriptions: ModuleSubscription[];
   invoices: Invoice[];

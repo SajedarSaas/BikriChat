@@ -1,12 +1,35 @@
 "use client";
 
 import React, { useEffect, useState } from "react";
-import { Inbox, MessageCircle, Plus, Send, Trash2 } from "lucide-react";
+import { Inbox, MessageCircle, Plus, RefreshCw, Send, Sparkles, Trash2 } from "lucide-react";
 import { WHATSAPP_MODULES } from "@/lib/catalog";
-import { MessageJob, MessageTemplate, Segment, WhatsAppModuleConfig } from "@/lib/types";
+import {
+  ConversationMessage,
+  MessageJob,
+  MessageTemplate,
+  MessagingChannel,
+  Segment,
+  WhatsAppModuleConfig,
+} from "@/lib/types";
+
+interface InboxThread {
+  key: string;
+  channel: MessagingChannel;
+  senderId: string;
+  senderName: string;
+  customerId?: string;
+  lastMessage: string;
+  lastAt: string;
+  messages: ConversationMessage[];
+}
 
 export default function WhatsAppAppPage() {
-  const [tab, setTab] = useState<"modules" | "flows" | "templates" | "queue">("modules");
+  const [tab, setTab] = useState<"inbox" | "modules" | "flows" | "templates" | "queue">("inbox");
+  const [threads, setThreads] = useState<InboxThread[]>([]);
+  const [selectedThreadKey, setSelectedThreadKey] = useState<string>("");
+  const [replyText, setReplyText] = useState("");
+  const [replySending, setReplySending] = useState(false);
+  const [replyStatus, setReplyStatus] = useState("");
   const [configs, setConfigs] = useState<WhatsAppModuleConfig[]>([]);
   const [templates, setTemplates] = useState<MessageTemplate[]>([]);
   const [jobs, setJobs] = useState<MessageJob[]>([]);
@@ -57,11 +80,12 @@ export default function WhatsAppAppPage() {
   const [sendStatus, setSendStatus] = useState("");
 
   async function loadAll() {
-    const [mRes, tRes, qRes, sRes] = await Promise.all([
+    const [mRes, tRes, qRes, sRes, iRes] = await Promise.all([
       fetch("/api/whatsapp/modules").then((r) => r.json()),
       fetch("/api/whatsapp/templates").then((r) => r.json()),
       fetch("/api/whatsapp/queue").then((r) => r.json()),
       fetch("/api/segments").then((r) => r.json()),
+      fetch("/api/inbox").then((r) => r.json()),
     ]);
     setConfigs(mRes.configs || []);
     const cf = (mRes.configs || []).find((c: WhatsAppModuleConfig) => c.moduleSlug === "chat-flows");
@@ -70,6 +94,13 @@ export default function WhatsAppAppPage() {
     setJobs(qRes.jobs || []);
     if (qRes.channels) setChannelsStatus(qRes.channels);
     setSegments(sRes.segments || []);
+    const loadedThreads: InboxThread[] = iRes.threads || [];
+    setThreads(loadedThreads);
+    if (loadedThreads.length > 0) {
+      setSelectedThreadKey((prev) =>
+        prev && loadedThreads.some((t) => t.key === prev) ? prev : loadedThreads[0].key
+      );
+    }
   }
 
   useEffect(() => {
@@ -167,7 +198,7 @@ export default function WhatsAppAppPage() {
         </div>
 
         <div className="flex flex-wrap rounded-xl border border-slate-200 bg-white p-1">
-          {(["modules", "flows", "templates", "queue"] as const).map((t) => (
+          {(["inbox", "modules", "flows", "templates", "queue"] as const).map((t) => (
             <button
               key={t}
               type="button"
@@ -176,7 +207,9 @@ export default function WhatsAppAppPage() {
                 tab === t ? "bg-emerald-600 text-white" : "text-slate-600 hover:text-slate-900"
               }`}
             >
-              {t === "modules"
+              {t === "inbox"
+                ? `Live Inbox (${threads.length})`
+                : t === "modules"
                 ? "13 Modules"
                 : t === "flows"
                 ? `Chat Flows (${flowRules.length})`
@@ -228,6 +261,211 @@ export default function WhatsAppAppPage() {
           </div>
         ))}
       </div>
+
+      {/* TAB 0: LIVE INBOX & REPLY */}
+      {tab === "inbox" && (() => {
+        const activeThread = threads.find((t) => t.key === selectedThreadKey) || threads[0] || null;
+        return (
+          <div className="grid gap-5 lg:grid-cols-12">
+            {/* Conversations List */}
+            <div className="rounded-2xl border border-slate-200 bg-white p-4 lg:col-span-4">
+              <div className="mb-3 flex items-center justify-between">
+                <h2 className="text-sm font-bold text-slate-900">Conversations ({threads.length})</h2>
+                <button
+                  type="button"
+                  onClick={loadAll}
+                  className="inline-flex items-center gap-1 rounded-lg border border-slate-200 px-2.5 py-1 text-[11px] font-semibold text-slate-600 hover:bg-slate-50"
+                >
+                  <RefreshCw className="h-3 w-3" />
+                  Refresh
+                </button>
+              </div>
+              {threads.length === 0 ? (
+                <div className="rounded-xl border border-dashed border-slate-200 py-10 text-center text-xs text-slate-500">
+                  No conversations yet. Inbound Messenger/IG DMs and CRM contacts appear here automatically.
+                </div>
+              ) : (
+                <div className="space-y-2">
+                  {threads.map((t) => {
+                    const isSelected = activeThread?.key === t.key;
+                    return (
+                      <button
+                        key={t.key}
+                        type="button"
+                        onClick={() => {
+                          setSelectedThreadKey(t.key);
+                          setReplyStatus("");
+                        }}
+                        className={`w-full rounded-xl border p-3 text-start transition ${
+                          isSelected
+                            ? "border-emerald-500 bg-emerald-50/70"
+                            : "border-slate-200 bg-white hover:bg-slate-50"
+                        }`}
+                      >
+                        <div className="flex items-center justify-between gap-2">
+                          <span className="truncate text-xs font-bold text-slate-900">{t.senderName}</span>
+                          <span className="rounded bg-slate-900 px-1.5 py-0.5 text-[9px] font-bold uppercase text-white">
+                            {t.channel}
+                          </span>
+                        </div>
+                        <div className="mt-0.5 truncate text-[10px] font-mono text-slate-400">
+                          {t.senderId}
+                        </div>
+                        <p className="mt-1 line-clamp-1 text-xs text-slate-600">
+                          {t.lastMessage || "No messages yet — click to send first reply"}
+                        </p>
+                      </button>
+                    );
+                  })}
+                </div>
+              )}
+            </div>
+
+            {/* Active Thread & Reply Box */}
+            <div className="flex flex-col justify-between rounded-2xl border border-slate-200 bg-white p-5 lg:col-span-8">
+              {!activeThread ? (
+                <div className="py-16 text-center text-sm text-slate-500">
+                  Select a conversation on the left to view messages and reply.
+                </div>
+              ) : (
+                <>
+                  <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3">
+                    <div>
+                      <div className="flex items-center gap-2">
+                        <span className="text-sm font-bold text-slate-950">{activeThread.senderName}</span>
+                        <span className="rounded bg-emerald-100 px-2 py-0.5 text-[10px] font-bold uppercase text-emerald-800">
+                          {activeThread.channel}
+                        </span>
+                      </div>
+                      <div className="font-mono text-[11px] text-slate-400">{activeThread.senderId}</div>
+                    </div>
+                  </div>
+
+                  {/* Message History */}
+                  <div className="my-4 max-h-96 min-h-[220px] space-y-2.5 overflow-y-auto rounded-xl bg-slate-50 p-4">
+                    {activeThread.messages.length === 0 ? (
+                      <div className="py-10 text-center text-xs text-slate-400">
+                        No messages recorded in this thread yet. Send a reply below!
+                      </div>
+                    ) : (
+                      activeThread.messages.map((m) => {
+                        const isOut = m.direction === "outbound";
+                        return (
+                          <div key={m.id} className={`flex ${isOut ? "justify-end" : "justify-start"}`}>
+                            <div
+                              className={`max-w-[78%] rounded-2xl px-3.5 py-2.5 text-xs shadow-xs ${
+                                isOut
+                                  ? "rounded-br-sm bg-emerald-600 text-white"
+                                  : "rounded-bl-sm border border-slate-200 bg-white text-slate-800"
+                              }`}
+                            >
+                              <p className="whitespace-pre-wrap leading-relaxed">{m.body}</p>
+                              <div
+                                className={`mt-1 flex items-center justify-end gap-1.5 text-[10px] ${
+                                  isOut ? "text-emerald-100" : "text-slate-400"
+                                }`}
+                              >
+                                {m.replySource && <span>{m.replySource.replace("_", " ")}</span>}
+                                <span>· {m.status}</span>
+                              </div>
+                              {m.error && (
+                                <div className="mt-1 rounded bg-red-900/40 px-2 py-0.5 text-[10px] text-red-100">
+                                  {m.error}
+                                </div>
+                              )}
+                            </div>
+                          </div>
+                        );
+                      })
+                    )}
+                  </div>
+
+                  {/* Reply Composer (Manual + AI-Ready Draft Hook) */}
+                  <form
+                    onSubmit={async (e) => {
+                      e.preventDefault();
+                      if (!replyText.trim()) return;
+                      setReplySending(true);
+                      setReplyStatus("");
+                      try {
+                        const res = await fetch("/api/inbox", {
+                          method: "POST",
+                          headers: { "Content-Type": "application/json" },
+                          body: JSON.stringify({
+                            channel: activeThread.channel,
+                            senderId: activeThread.senderId,
+                            senderName: activeThread.senderName,
+                            body: replyText,
+                          }),
+                        });
+                        const data = await res.json();
+                        if (!res.ok) {
+                          setReplyStatus(data.error || "Failed to send reply.");
+                        } else if (data.message?.status === "failed") {
+                          setReplyStatus(`Failed: ${data.message.error || "Meta rejected send"}`);
+                        } else {
+                          setReplyText("");
+                          setReplyStatus("Reply sent!");
+                        }
+                        await loadAll();
+                      } finally {
+                        setReplySending(false);
+                      }
+                    }}
+                    className="space-y-2.5 border-t border-slate-100 pt-3"
+                  >
+                    <textarea
+                      rows={3}
+                      value={replyText}
+                      onChange={(e) => setReplyText(e.target.value)}
+                      placeholder={`Reply to ${activeThread.senderName} on ${activeThread.channel}...`}
+                      className="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm outline-none focus:border-emerald-600"
+                    />
+                    {replyStatus && (
+                      <div className="rounded-lg bg-slate-100 px-3 py-1.5 text-xs font-medium text-slate-700">
+                        {replyStatus}
+                      </div>
+                    )}
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                      <button
+                        type="button"
+                        onClick={async () => {
+                          const lastInbound = [...activeThread.messages]
+                            .reverse()
+                            .find((m) => m.direction === "inbound");
+                          const res = await fetch("/api/inbox", {
+                            method: "POST",
+                            headers: { "Content-Type": "application/json" },
+                            body: JSON.stringify({
+                              action: "suggest_reply",
+                              lastMessage: lastInbound?.body || activeThread.lastMessage || "Hello",
+                            }),
+                          });
+                          const data = await res.json();
+                          if (data.draft) setReplyText(data.draft);
+                        }}
+                        className="inline-flex items-center gap-1.5 rounded-xl border border-slate-300 bg-white px-3.5 py-2 text-xs font-bold text-slate-700 hover:bg-slate-50"
+                      >
+                        <Sparkles className="h-3.5 w-3.5 text-emerald-600" />
+                        Draft Reply (AI-Ready)
+                      </button>
+
+                      <button
+                        type="submit"
+                        disabled={replySending || !replyText.trim()}
+                        className="inline-flex items-center gap-1.5 rounded-xl bg-emerald-600 px-5 py-2 text-xs font-bold text-white hover:bg-emerald-700 disabled:opacity-50"
+                      >
+                        <Send className="h-3.5 w-3.5" />
+                        {replySending ? "Sending..." : "Send Reply"}
+                      </button>
+                    </div>
+                  </form>
+                </>
+              )}
+            </div>
+          </div>
+        );
+      })()}
 
       {/* TAB 1: MODULES */}
       {tab === "modules" && (

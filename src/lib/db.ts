@@ -23,6 +23,7 @@ function createEmptyDb(): DatabaseSchema {
     whatsappModules: [],
     templates: [],
     messageJobs: [],
+    messages: [],
     consentLogs: [],
     subscriptions: [],
     invoices: [],
