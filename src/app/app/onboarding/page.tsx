@@ -74,7 +74,7 @@ export default function OnboardingStoresPage() {
       <div>
         <h1 className="text-2xl font-extrabold text-slate-950">Store Connection &amp; Setup Wizard</h1>
         <p className="mt-1 text-sm text-slate-600">
-          Connect your online store via our platform-independent async JavaScript snippet and idempotent webhooks, and configure your WhatsApp number settings.
+          Connect your online store via idempotent webhooks and configure your messaging settings.
         </p>
       </div>
 
@@ -162,9 +162,7 @@ export default function OnboardingStoresPage() {
             </p>
           </div>
         ) : (
-          stores.map((store) => {
-            const snippet = `<script async src="${origin}/api/widget.js?storeId=${store.id}"></script>`;
-            return (
+          stores.map((store) => (
               <div key={store.id} className="rounded-2xl border border-slate-200 bg-white p-6 space-y-4">
                 <div className="flex flex-wrap items-center justify-between gap-3">
                   <div>
@@ -184,32 +182,24 @@ export default function OnboardingStoresPage() {
                   </button>
                 </div>
 
-                <div className="grid gap-3 md:grid-cols-2">
-                  <div className="rounded-xl bg-slate-950 p-4 text-white">
-                    <div className="flex items-center justify-between text-[11px] font-bold uppercase text-slate-400">
-                      <span>Async On-Site Snippet</span>
-                      <button
-                        type="button"
-                        onClick={() => copyText(snippet, `snip-${store.id}`)}
-                        className="inline-flex items-center gap-1 text-emerald-400 hover:underline"
-                      >
-                        {copiedId === `snip-${store.id}` ? <Check className="h-3.5 w-3.5" /> : <Copy className="h-3.5 w-3.5" />}
-                        {copiedId === `snip-${store.id}` ? "Copied" : "Copy"}
-                      </button>
-                    </div>
-                    <pre className="mt-2 overflow-x-auto font-mono text-[11px] text-emerald-300">{snippet}</pre>
+                <div className="rounded-xl border border-slate-200 bg-slate-50 p-4 text-xs space-y-1.5">
+                  <div className="flex items-center justify-between">
+                    <span className="font-bold text-slate-800">Idempotent Webhook Endpoint</span>
+                    <button
+                      type="button"
+                      onClick={() => copyText(store.webhookSecret, `sec-${store.id}`)}
+                      className="inline-flex items-center gap-1 text-emerald-700 hover:underline"
+                    >
+                      {copiedId === `sec-${store.id}` ? <Check className="h-3.5 w-3.5" /> : <Copy className="h-3.5 w-3.5" />}
+                      {copiedId === `sec-${store.id}` ? "Copied Secret" : "Copy Secret"}
+                    </button>
                   </div>
-
-                  <div className="rounded-xl border border-slate-200 bg-slate-50 p-4 text-xs space-y-1.5">
-                    <div className="font-bold text-slate-800">Idempotent Webhook Endpoint</div>
-                    <div className="font-mono text-[11px] text-slate-600">POST {origin}/api/webhooks/store</div>
-                    <div className="font-mono text-[11px] text-slate-600">x-bikrichat-store-id: {store.id}</div>
-                    <div className="font-mono text-[11px] text-slate-600">x-bikrichat-webhook-secret: {store.webhookSecret}</div>
-                  </div>
+                  <div className="font-mono text-[11px] text-slate-600">POST {origin}/api/webhooks/store</div>
+                  <div className="font-mono text-[11px] text-slate-600">x-bikrichat-store-id: {store.id}</div>
+                  <div className="font-mono text-[11px] text-slate-600">x-bikrichat-webhook-secret: {store.webhookSecret}</div>
                 </div>
               </div>
-            );
-          })
+            ))
         )}
       </div>
     </div>

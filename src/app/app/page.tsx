@@ -12,9 +12,6 @@ interface DashboardData {
     activeStores: number;
     totalCustomers: number;
     activeWhatsappModules: number;
-    activeWidgets: number;
-    widgetImpressions: number;
-    widgetConversions: number;
   };
   attribution: { moduleSlug: string; messages: number; clicks: number; revenue: number }[];
   recentJobs: MessageJob[];
@@ -99,11 +96,11 @@ export default function DashboardHomePage() {
           <div className="mt-1 text-[11px] text-slate-500">{s?.totalCustomers ?? 0} customers synced</div>
         </div>
         <div className="rounded-2xl border border-slate-200 bg-white p-5">
-          <div className="text-xs font-semibold text-slate-500">On-Site Widgets</div>
-          <div className="mt-2 text-2xl font-extrabold text-slate-950">{s?.activeWidgets ?? 0}</div>
-          <div className="mt-1 text-[11px] text-slate-500">
-            {s?.widgetImpressions ?? 0} impressions · {s?.widgetConversions ?? 0} conversions
+          <div className="text-xs font-semibold text-slate-500">Active Modules</div>
+          <div className="mt-2 text-2xl font-extrabold text-slate-950">
+            {s?.activeWhatsappModules ?? 0}
           </div>
+          <div className="mt-1 text-[11px] text-slate-500">Messenger, IG &amp; WhatsApp flows</div>
         </div>
       </div>
 

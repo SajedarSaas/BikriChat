@@ -145,63 +145,13 @@ export interface MessageJob {
   updatedAt: string;
 }
 
-export interface WidgetConfig {
-  id: string;
-  tenantId: string;
-  storeId?: string;
-  widgetSlug: string;
-  enabled: boolean;
-  theme: {
-    primaryColor: string;
-    backgroundColor: string;
-    textColor: string;
-    position: "bottom-right" | "bottom-left" | "top-bar" | "center-modal" | "side-tab";
-  };
-  targeting: {
-    pagePattern: string;
-    device: "all" | "desktop" | "mobile";
-    visitorType: "all" | "new" | "returning";
-  };
-  trigger: {
-    type: "immediate" | "delay" | "scroll" | "exit_intent";
-    value: number;
-  };
-  abTestEnabled: boolean;
-  variantBHeadline?: string;
-  content: {
-    headline: string;
-    subtext: string;
-    ctaText: string;
-    couponCode?: string;
-    prizes?: { label: string; probability: number; code: string }[];
-    surveyOptions?: string[];
-    announcements?: { title: string; detail: string }[];
-  };
-  metrics: {
-    impressions: number;
-    clicks: number;
-    conversions: number;
-  };
-  updatedAt: string;
-}
-
-export interface SurveyResponse {
-  id: string;
-  tenantId: string;
-  storeId?: string;
-  widgetId: string;
-  choice: string;
-  comment?: string;
-  createdAt: string;
-}
-
 export interface ConsentLog {
   id: string;
   tenantId?: string;
   identifier: string; // phone, email, PSID, or IGSID
   channel: "messenger" | "instagram" | "whatsapp" | "email" | "sms" | "all";
   status: "opted_in" | "opted_out";
-  source: "unsubscribe_page" | "keyword" | "merchant_admin" | "lead_capture" | "contact_form";
+  source: "unsubscribe_page" | "keyword" | "merchant_admin" | "contact_form";
   evidence: string;
   createdAt: string;
 }
@@ -210,7 +160,7 @@ export interface ModuleSubscription {
   id: string;
   tenantId: string;
   moduleSlug: string;
-  moduleType: "whatsapp" | "onsite";
+  moduleType: "whatsapp";
   status: "trialing" | "active" | "cancelled";
   monthlyPriceUsd: number;
   trialEndsAt: string;
@@ -296,14 +246,12 @@ export interface DatabaseSchema {
   whatsappModules: WhatsAppModuleConfig[];
   templates: MessageTemplate[];
   messageJobs: MessageJob[];
-  widgets: WidgetConfig[];
   consentLogs: ConsentLog[];
   subscriptions: ModuleSubscription[];
   invoices: Invoice[];
   auditLogs: AuditLog[];
   contactSubmissions: ContactSubmission[];
   partnerApplications: PartnerApplication[];
-  surveyResponses: SurveyResponse[];
   blogPosts: BlogPost[];
   customerStories: CustomerStory[];
   processedWebhookKeys: string[];

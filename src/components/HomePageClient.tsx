@@ -15,7 +15,7 @@ import {
   Users,
   Zap,
 } from "lucide-react";
-import { INDUSTRIES, ONSITE_MODULES, WHATSAPP_MODULES } from "@/lib/catalog";
+import { INDUSTRIES, WHATSAPP_MODULES } from "@/lib/catalog";
 import { useLocale } from "./LocaleProvider";
 import { Navbar } from "./Navbar";
 import { Footer } from "./Footer";
@@ -158,9 +158,9 @@ export function HomePageClient() {
               <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
                 {[
                   { label: "Attributed Revenue", value: "$0.00", sub: "Updates from real orders" },
-                  { label: "Messages Sent", value: "0", sub: "Queue-backed delivery" },
-                  { label: "Active Stores", value: "0", sub: "Async snippet + webhooks" },
-                  { label: "Widget Conversions", value: "0", sub: "Live storefront telemetry" },
+                  { label: "Messages Sent", value: "0", sub: "Messenger, IG & WhatsApp" },
+                  { label: "Active Stores", value: "0", sub: "Webhook event sync" },
+                  { label: "Active Modules", value: "0", sub: "14-day trial per module" },
                 ].map((kpi) => (
                   <div key={kpi.label} className="rounded-2xl border border-slate-800 bg-slate-900/90 p-5">
                     <div className="text-xs font-medium text-slate-400">{kpi.label}</div>
@@ -246,53 +246,6 @@ export function HomePageClient() {
                   <div className="mt-5 flex items-center justify-between border-t border-slate-100 pt-3 text-xs font-semibold text-emerald-700">
                     <span>{dict.common.exploreModule}</span>
                     <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
-                  </div>
-                </Link>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        {/* On-Site Conversion Widgets */}
-        <section id="onsite-solutions" className="border-b border-slate-200/80 py-20">
-          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-            <div className="max-w-2xl">
-              <div className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-emerald-700">
-                <Sparkles className="h-4 w-4" />
-                {ONSITE_MODULES.length} On-Site Widgets
-              </div>
-              <h2 className="mt-2 text-3xl font-extrabold tracking-tight text-slate-950 sm:text-4xl">
-                {dict.sections.onsiteTitle}
-              </h2>
-              <p className="mt-3 text-sm text-slate-600 sm:text-base">
-                {dict.sections.onsiteSubtitle}
-              </p>
-            </div>
-
-            <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-              {ONSITE_MODULES.map((mod) => (
-                <Link
-                  key={mod.slug}
-                  href={`/solutions/${mod.slug}`}
-                  className="group flex flex-col justify-between rounded-2xl border border-slate-200 bg-white p-5 transition hover:-translate-y-0.5 hover:border-emerald-300 hover:shadow-md"
-                >
-                  <div>
-                    <div className="flex items-center justify-between">
-                      <span className="rounded-lg bg-slate-100 px-2.5 py-0.5 text-[11px] font-bold text-slate-700">
-                        On-site
-                      </span>
-                      <span className="text-xs font-semibold text-slate-500">
-                        ${mod.monthlyPriceUsd}/mo
-                      </span>
-                    </div>
-                    <h3 className="mt-3 text-base font-bold text-slate-900 group-hover:text-emerald-700">
-                      {mod.name}
-                    </h3>
-                    <p className="mt-1.5 text-xs leading-relaxed text-slate-600">{mod.shortDesc}</p>
-                  </div>
-                  <div className="mt-4 flex items-center gap-1 text-xs font-semibold text-emerald-700">
-                    <span>{dict.common.learnMore}</span>
-                    <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-1" />
                   </div>
                 </Link>
               ))}

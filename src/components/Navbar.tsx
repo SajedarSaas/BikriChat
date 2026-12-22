@@ -7,17 +7,16 @@ import {
   Globe,
   Menu,
   MessageCircle,
-  Sparkles,
   X,
   ArrowRight,
   Wrench,
   Building2,
 } from "lucide-react";
-import { INDUSTRIES, ONSITE_MODULES, WHATSAPP_MODULES } from "@/lib/catalog";
+import { INDUSTRIES, WHATSAPP_MODULES } from "@/lib/catalog";
 import { LOCALES } from "@/lib/i18n";
 import { useLocale } from "./LocaleProvider";
 
-type MenuKey = "whatsapp" | "onsite" | "industries" | "tools" | null;
+type MenuKey = "whatsapp" | "industries" | "tools" | null;
 
 export function Navbar() {
   const { locale, setLocale, dict } = useLocale();
@@ -61,16 +60,6 @@ export function Navbar() {
             className="flex items-center gap-1 rounded-lg px-3 py-2 text-sm font-medium text-slate-700 transition hover:bg-slate-100 hover:text-emerald-700"
           >
             {dict.nav.whatsapp}
-            <ChevronDown className="h-4 w-4 opacity-70" />
-          </button>
-
-          <button
-            type="button"
-            onMouseEnter={() => setOpenMenu("onsite")}
-            onClick={() => setOpenMenu(openMenu === "onsite" ? null : "onsite")}
-            className="flex items-center gap-1 rounded-lg px-3 py-2 text-sm font-medium text-slate-700 transition hover:bg-slate-100 hover:text-emerald-700"
-          >
-            {dict.nav.onsite}
             <ChevronDown className="h-4 w-4 opacity-70" />
           </button>
 
@@ -220,41 +209,6 @@ export function Navbar() {
         </div>
       )}
 
-      {openMenu === "onsite" && (
-        <div className="hidden border-t border-slate-200 bg-white shadow-xl lg:block">
-          <div className="mx-auto max-w-7xl px-6 py-6">
-            <div className="mb-4 flex items-center justify-between">
-              <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-emerald-700">
-                <Sparkles className="h-4 w-4" />
-                On-Site Conversion Widgets ({ONSITE_MODULES.length})
-              </div>
-              <Link
-                href="/#onsite-solutions"
-                onClick={() => setOpenMenu(null)}
-                className="text-xs font-semibold text-emerald-700 hover:underline"
-              >
-                View all On-site widgets →
-              </Link>
-            </div>
-            <div className="grid grid-cols-3 gap-2.5 xl:grid-cols-4">
-              {ONSITE_MODULES.map((m) => (
-                <Link
-                  key={m.slug}
-                  href={`/solutions/${m.slug}`}
-                  onClick={() => setOpenMenu(null)}
-                  className="group rounded-xl border border-transparent p-3 transition hover:border-emerald-200 hover:bg-emerald-50/50"
-                >
-                  <div className="text-sm font-semibold text-slate-900 group-hover:text-emerald-700">
-                    {m.name}
-                  </div>
-                  <div className="mt-0.5 line-clamp-1 text-xs text-slate-500">{m.shortDesc}</div>
-                </Link>
-              ))}
-            </div>
-          </div>
-        </div>
-      )}
-
       {openMenu === "industries" && (
         <div className="hidden border-t border-slate-200 bg-white shadow-xl lg:block">
           <div className="mx-auto max-w-7xl px-6 py-6">
@@ -320,9 +274,6 @@ export function Navbar() {
           <div className="flex flex-col gap-2">
             <Link href="/#whatsapp-solutions" onClick={() => setMobileOpen(false)} className="rounded-lg px-3 py-2 text-sm font-medium text-slate-800 hover:bg-slate-100">
               {dict.nav.whatsapp}
-            </Link>
-            <Link href="/#onsite-solutions" onClick={() => setMobileOpen(false)} className="rounded-lg px-3 py-2 text-sm font-medium text-slate-800 hover:bg-slate-100">
-              {dict.nav.onsite}
             </Link>
             <Link href="/#industries" onClick={() => setMobileOpen(false)} className="rounded-lg px-3 py-2 text-sm font-medium text-slate-800 hover:bg-slate-100">
               {dict.nav.industries}

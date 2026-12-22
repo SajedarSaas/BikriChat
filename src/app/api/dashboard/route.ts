@@ -13,12 +13,9 @@ export async function GET() {
   const customers = db.customers.filter((c) => c.tenantId === tid);
   const jobs = db.messageJobs.filter((j) => j.tenantId === tid);
   const modules = db.whatsappModules.filter((m) => m.tenantId === tid && m.enabled);
-  const widgets = db.widgets.filter((w) => w.tenantId === tid && w.enabled);
 
   const revenueGenerated = jobs.reduce((sum, j) => sum + (j.attributedRevenue || 0), 0);
   const messagesSent = jobs.filter((j) => ["sent", "delivered", "read", "clicked"].includes(j.status)).length;
-  const widgetImpressions = widgets.reduce((sum, w) => sum + (w.metrics?.impressions || 0), 0);
-  const widgetConversions = widgets.reduce((sum, w) => sum + (w.metrics?.conversions || 0), 0);
 
   // Per-module attribution breakdown
   const attributionMap: Record<string, { moduleSlug: string; messages: number; clicks: number; revenue: number }> = {};
@@ -38,9 +35,6 @@ export async function GET() {
       activeStores: stores.length,
       totalCustomers: customers.length,
       activeWhatsappModules: modules.length,
-      activeWidgets: widgets.length,
-      widgetImpressions,
-      widgetConversions,
     },
     attribution: Object.values(attributionMap),
     recentJobs: jobs.slice(0, 10),

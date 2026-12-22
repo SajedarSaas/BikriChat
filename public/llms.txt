@@ -1,15 +1,15 @@
 # BikriChat
 
-> Multi-tenant SaaS for e-commerce stores combining WhatsApp marketing automation with lightweight on-site conversion widgets.
+> Multi-tenant SaaS for e-commerce stores specializing in Facebook Messenger, Instagram DM, and WhatsApp marketing automation.
 
 ## Core Platform
 - Multi-tenant merchant workspaces with role-based access control (Merchant Admin, Team Member, Partner, Super Admin)
-- Store connection wizard with async JavaScript storefront snippet and idempotent store webhooks
+- Store connection wizard with idempotent store webhooks
 - Customer database with natural-language segmentation and GDPR/KVKK consent logs
 - Per-module subscriptions with 14-day trial tracking
 - 10 languages supported including Arabic RTL
 
-## WhatsApp Modules
+## Messaging Modules
 - Welcome Messages (/solutions/welcome-messages)
 - First Purchase Incentive (/solutions/first-purchase-incentive)
 - Birthday Wishes (/solutions/birthday-wishes)
@@ -23,24 +23,6 @@
 - Reorder Reminders (/solutions/reorder-reminders)
 - Chat Flows (/solutions/chat-flows)
 - Surveys & Reviews (/solutions/surveys-reviews)
-
-## On-Site Widgets
-- Spin to Win (/solutions/spin-to-win)
-- Discount Ticker (/solutions/discount-ticker)
-- Campaign Alerts (/solutions/campaign-alerts)
-- Featured Products (/solutions/featured-products)
-- Lead Capture Pop-ups (/solutions/lead-capture-popups)
-- PushTag Galleries (/solutions/pushtag-galleries)
-- Product Recommendations (/solutions/product-recommendations)
-- Video Hosting (/solutions/video-hosting)
-- AI Search (/solutions/ai-search)
-- AI Sales Assistant (/solutions/ai-sales-assistant)
-- AI Analytics (/solutions/ai-analytics)
-- Cookie Consent (/solutions/cookie-consent)
-- Social Proof (/solutions/social-proof)
-- Exit Intent Survey (/solutions/exit-intent-survey)
-- Product Reviews (/solutions/product-reviews)
-- Inventory Alerts (/solutions/inventory-alerts)
 
 ## Free Tools
 - WhatsApp Button Generator (/tools/whatsapp-button-generator)

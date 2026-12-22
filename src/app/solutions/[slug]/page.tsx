@@ -2,7 +2,7 @@ import React from "react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
-import { ArrowLeft, ArrowRight, CheckCircle2, Code2, MessageCircle, Sparkles } from "lucide-react";
+import { ArrowLeft, ArrowRight, CheckCircle2, Code2, MessageCircle } from "lucide-react";
 import { ALL_SOLUTIONS } from "@/lib/catalog";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
@@ -50,21 +50,17 @@ export default async function SolutionPage({
         <section className="border-b border-slate-200 bg-gradient-to-b from-emerald-50/70 to-white py-16">
           <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
             <Link
-              href={solution.category === "whatsapp" ? "/#whatsapp-solutions" : "/#onsite-solutions"}
+              href="/#whatsapp-solutions"
               className="inline-flex items-center gap-1.5 text-xs font-semibold text-emerald-700 hover:underline"
             >
               <ArrowLeft className="h-3.5 w-3.5" />
-              Back to all {solution.category === "whatsapp" ? "WhatsApp" : "On-Site"} solutions
+              Back to all Messaging solutions
             </Link>
 
             <div className="mt-6 flex flex-wrap items-center gap-3">
               <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-100 px-3 py-1 text-xs font-bold text-emerald-800">
-                {solution.category === "whatsapp" ? (
-                  <MessageCircle className="h-3.5 w-3.5" />
-                ) : (
-                  <Sparkles className="h-3.5 w-3.5" />
-                )}
-                {solution.category === "whatsapp" ? "WhatsApp Module" : "On-Site Widget"}
+                <MessageCircle className="h-3.5 w-3.5" />
+                Messaging Automation Module
               </span>
               <span className="rounded-full border border-slate-200 bg-white px-3 py-1 text-xs font-semibold text-slate-700">
                 ${solution.monthlyPriceUsd}/mo · 14-day free trial
@@ -92,7 +88,7 @@ export default async function SolutionPage({
                 <ArrowRight className="h-4 w-4" />
               </Link>
               <Link
-                href={solution.category === "whatsapp" ? "/app/whatsapp" : "/app/widgets"}
+                href="/app/whatsapp"
                 className="inline-flex items-center gap-2 rounded-xl border border-slate-300 bg-white px-6 py-3 text-sm font-bold text-slate-800 transition hover:bg-slate-50"
               >
                 Configure in Dashboard

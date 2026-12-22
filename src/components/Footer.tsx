@@ -25,8 +25,8 @@ export function Footer() {
               </span>
             </Link>
             <p className="mt-4 max-w-sm text-sm leading-relaxed text-slate-400">
-              Multi-tenant e-commerce platform combining WhatsApp marketing automation and
-              lightweight asynchronous on-site conversion widgets.
+              Multi-tenant e-commerce messaging platform for Facebook Messenger, Instagram DM, and
+              WhatsApp marketing automation.
             </p>
             <div className="mt-5 flex flex-wrap gap-1.5">
               {LOCALES.map((l) => (
@@ -50,8 +50,7 @@ export function Footer() {
           <div>
             <h3 className="text-xs font-bold uppercase tracking-wider text-white">Platform</h3>
             <ul className="mt-4 space-y-2.5 text-sm">
-              <li><Link href="/#whatsapp-solutions" className="hover:text-emerald-400">WhatsApp Automation</Link></li>
-              <li><Link href="/#onsite-solutions" className="hover:text-emerald-400">On-Site Widgets</Link></li>
+              <li><Link href="/#whatsapp-solutions" className="hover:text-emerald-400">Messaging Automation</Link></li>
               <li><Link href="/#industries" className="hover:text-emerald-400">Industries</Link></li>
               <li><Link href="/tools/whatsapp-button-generator" className="hover:text-emerald-400">WhatsApp Button Generator</Link></li>
               <li><Link href="/tools/cart-recovery-calculator" className="hover:text-emerald-400">Cart Recovery Calculator</Link></li>

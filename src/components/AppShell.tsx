@@ -13,7 +13,6 @@ import {
   Settings,
   Shield,
   ShieldCheck,
-  Sparkles,
   Store,
   Users,
 } from "lucide-react";
@@ -42,7 +41,6 @@ export function AppShell({ user, tenantName, children }: AppShellProps) {
     { href: "/app", label: dict.appNav.dashboard, icon: LayoutDashboard },
     { href: "/app/onboarding", label: dict.appNav.stores, icon: Store },
     { href: "/app/whatsapp", label: dict.appNav.whatsapp, icon: MessageCircle },
-    { href: "/app/widgets", label: dict.appNav.widgets, icon: Sparkles },
     { href: "/app/customers", label: dict.appNav.customers, icon: Users },
     { href: "/app/consent", label: dict.appNav.consent, icon: ShieldCheck },
     { href: "/app/billing", label: dict.appNav.billing, icon: CreditCard },
@@ -165,8 +163,7 @@ export function AppShell({ user, tenantName, children }: AppShellProps) {
           </Link>
           <div className="flex items-center gap-2 overflow-x-auto text-xs font-semibold">
             <Link href="/app" className="rounded-lg px-2 py-1 text-slate-700">Dashboard</Link>
-            <Link href="/app/whatsapp" className="rounded-lg px-2 py-1 text-slate-700">WhatsApp</Link>
-            <Link href="/app/widgets" className="rounded-lg px-2 py-1 text-slate-700">Widgets</Link>
+            <Link href="/app/whatsapp" className="rounded-lg px-2 py-1 text-slate-700">Messaging</Link>
             <Link href="/app/customers" className="rounded-lg px-2 py-1 text-slate-700">Customers</Link>
             <button type="button" onClick={handleLogout} className="rounded-lg px-2 py-1 text-red-600">
               Logout

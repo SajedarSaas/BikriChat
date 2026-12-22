@@ -1,7 +1,7 @@
 export interface SolutionItem {
   slug: string;
   name: string;
-  category: "whatsapp" | "onsite";
+  category: "whatsapp";
   shortDesc: string;
   behavior: string;
   monthlyPriceUsd: number;
@@ -224,234 +224,7 @@ export const WHATSAPP_MODULES: SolutionItem[] = [
   },
 ];
 
-export const ONSITE_MODULES: SolutionItem[] = [
-  {
-    slug: "spin-to-win",
-    name: "Spin to Win",
-    category: "onsite",
-    shortDesc: "Gamified prize wheel with configurable probabilities and coupon codes.",
-    behavior: "A gamified wheel with configurable prizes, probabilities and coupon generation",
-    monthlyPriceUsd: 19,
-    highlights: [
-      "Configure custom wheel slices, win probabilities, and coupon codes",
-      "Captures email or WhatsApp opt-in before spinning",
-      "Lightweight async embed with exit-intent or delay triggers",
-    ],
-    icon: "Disc",
-  },
-  {
-    slug: "discount-ticker",
-    name: "Discount Ticker",
-    category: "onsite",
-    shortDesc: "Persistent side tab displaying active discount codes without blocking browsing.",
-    behavior: "A side tab showing a discount code",
-    monthlyPriceUsd: 14,
-    highlights: [
-      "One-click copy-to-clipboard coupon interaction",
-      "Customizable colors, position, and page targeting rules",
-      "Zero layout shift thanks to async script loading",
-    ],
-    icon: "Tag",
-  },
-  {
-    slug: "campaign-alerts",
-    name: "Campaign Alerts",
-    category: "onsite",
-    shortDesc: "Non-intrusive announcement bell highlighting active store promotions.",
-    behavior: "An announcement bell",
-    monthlyPriceUsd: 14,
-    highlights: [
-      "Floating notification bell with unread badge indicator",
-      "List multiple active offers, flash sales, or shipping thresholds",
-      "Tracks impressions and click-throughs per announcement",
-    ],
-    icon: "Bell",
-  },
-  {
-    slug: "featured-products",
-    name: "Featured Products",
-    category: "onsite",
-    shortDesc: "Showcase curated weekly best sellers in a sleek storefront drawer.",
-    behavior: "Weekly best sellers",
-    monthlyPriceUsd: 19,
-    highlights: [
-      "Highlight high-margin or trending items on any store page",
-      "Device-specific display rules for desktop and mobile",
-      "A/B test headlines to maximize product clicks",
-    ],
-    icon: "Sparkles",
-  },
-  {
-    slug: "lead-capture-popups",
-    name: "Lead Capture Pop-ups",
-    category: "onsite",
-    shortDesc: "Collect shopper email and phone numbers in exchange for a welcome offer.",
-    behavior: "Collect email and phone in exchange for an offer",
-    monthlyPriceUsd: 19,
-    highlights: [
-      "Syncs captured leads directly into your BikriChat Customer Database",
-      "Logs explicit opt-in consent evidence automatically",
-      "Supports delay, scroll percentage, and exit-intent triggers",
-    ],
-    icon: "UserPlus",
-  },
-  {
-    slug: "pushtag-galleries",
-    name: "PushTag Galleries",
-    category: "onsite",
-    shortDesc: "Turn lifestyle and lookbook photos into interactive shoppable galleries.",
-    behavior: "Shoppable tags on photos",
-    monthlyPriceUsd: 24,
-    highlights: [
-      "Pin interactive product hotspots onto lookbook imagery",
-      "Instant quick-view product cards on hover or tap",
-      "Responsive layout engineered for mobile commerce",
-    ],
-    icon: "Image",
-  },
-  {
-    slug: "product-recommendations",
-    name: "Product Recommendations",
-    category: "onsite",
-    shortDesc: "Surface relevant cross-sell and upsell products based on store sales data.",
-    behavior: "Based on sales data",
-    monthlyPriceUsd: 29,
-    highlights: [
-      "Displays relevant items based on order history and cart context",
-      "Boosts average order value on product and cart pages",
-      "Tracks widget-attributed clicks and conversions",
-    ],
-    icon: "LayoutGrid",
-  },
-  {
-    slug: "video-hosting",
-    name: "Video Hosting",
-    category: "onsite",
-    shortDesc: "Embed fast-loading shoppable product videos without slowing down pages.",
-    behavior: "Fast video delivery",
-    monthlyPriceUsd: 24,
-    highlights: [
-      "Lazy-loaded video player designed for e-commerce product pages",
-      "Optional floating picture-in-picture mode with CTA button",
-      "Tracks play rates and click conversions",
-    ],
-    icon: "PlayCircle",
-  },
-  {
-    slug: "ai-search",
-    name: "AI Search",
-    category: "onsite",
-    shortDesc: "Smart storefront product search that understands shopper intent.",
-    behavior: "AI-powered product search",
-    monthlyPriceUsd: 39,
-    highlights: [
-      "Instant search overlay with typo tolerance and attribute matching",
-      "Highlights top matching products and categories",
-      "Captures search analytics to uncover unmet demand",
-    ],
-    icon: "Search",
-  },
-  {
-    slug: "ai-sales-assistant",
-    name: "AI Sales Assistant",
-    category: "onsite",
-    shortDesc: "On-site shopping assistant chatbot that guides visitors to the right product.",
-    behavior: "A chatbot that finds the right product",
-    monthlyPriceUsd: 39,
-    highlights: [
-      "Answers sizing, shipping, and product fit questions on-site",
-      "Hands off seamlessly to WhatsApp when shoppers leave the site",
-      "Customizable brand tone, colors, and greeting triggers",
-    ],
-    icon: "Bot",
-  },
-  {
-    slug: "ai-analytics",
-    name: "AI Analytics",
-    category: "onsite",
-    shortDesc: "Storefront analytics paired with natural-language audience segmentation.",
-    behavior: "Website analytics with natural-language segments",
-    monthlyPriceUsd: 29,
-    highlights: [
-      "Query audience segments in plain sentences (e.g. 'ordered in the last 7 days')",
-      "Track widget impressions, clicks, and conversion rates",
-      "Exportable CSV reports for stakeholder reviews",
-    ],
-    icon: "BarChart3",
-  },
-  {
-    slug: "cookie-consent",
-    name: "Cookie Consent",
-    category: "onsite",
-    shortDesc: "Compliant cookie consent banner and granular preference center.",
-    behavior: "Banner and preference management",
-    monthlyPriceUsd: 12,
-    highlights: [
-      "GDPR and KVKK-aligned consent banner with granular categories",
-      "Multi-language and RTL support out of the box",
-      "Stores visitor preference state cleanly in the browser",
-    ],
-    icon: "ShieldCheck",
-  },
-  {
-    slug: "social-proof",
-    name: "Social Proof",
-    category: "onsite",
-    shortDesc: "Display live activity notifications from real store events.",
-    behavior: "Live activity notes such as 'X just bought...'",
-    monthlyPriceUsd: 19,
-    highlights: [
-      "Powered strictly by real store order and cart events",
-      "Configurable display frequency, corner placement, and quiet rules",
-      "Increases urgency and trust on product pages",
-    ],
-    icon: "Users",
-  },
-  {
-    slug: "exit-intent-survey",
-    name: "Exit Intent Survey",
-    category: "onsite",
-    shortDesc: "Capture why visitors leave before checkout with a concise micro-survey.",
-    behavior: "A short survey when the visitor is about to leave",
-    monthlyPriceUsd: 19,
-    highlights: [
-      "Triggers when cursor moves toward browser exit or back navigation",
-      "Single-question multiple choice + optional comment field",
-      "Stores responses in your dashboard to fix conversion leaks",
-    ],
-    icon: "MessageSquare",
-  },
-  {
-    slug: "product-reviews",
-    name: "Product Reviews",
-    category: "onsite",
-    shortDesc: "Display verified customer reviews collected via your store and WhatsApp.",
-    behavior: "Verified store reviews displayed on the storefront",
-    monthlyPriceUsd: 19,
-    highlights: [
-      "Renders verified reviews collected from post-delivery WhatsApp surveys",
-      "Star rating summaries and filterable review cards",
-      "Clean native integration with zero external scraping dependencies",
-    ],
-    icon: "Star",
-  },
-  {
-    slug: "inventory-alerts",
-    name: "Inventory Alerts",
-    category: "onsite",
-    shortDesc: "Show low-stock urgency badges and back-in-stock waitlist signups.",
-    behavior: "Low-stock alerts, for merchants or shoppers",
-    monthlyPriceUsd: 19,
-    highlights: [
-      "Notifies shoppers when stock is running low or allows restock signup",
-      "Connects directly to the Back-in-Stock WhatsApp alert module",
-      "Notifies merchant admins when tracked SKUs drop below threshold",
-    ],
-    icon: "AlertTriangle",
-  },
-];
-
-export const ALL_SOLUTIONS: SolutionItem[] = [...WHATSAPP_MODULES, ...ONSITE_MODULES];
+export const ALL_SOLUTIONS: SolutionItem[] = [...WHATSAPP_MODULES];
 
 export const INDUSTRIES: IndustryItem[] = [
   {
@@ -463,7 +236,7 @@ export const INDUSTRIES: IndustryItem[] = [
       "Frequent size sell-outs causing lost demand",
       "Seasonal collection launches needing fast reach",
     ],
-    recommendedModules: ["cart-recovery", "back-in-stock-alerts", "pushtag-galleries", "spin-to-win"],
+    recommendedModules: ["cart-recovery", "back-in-stock-alerts", "welcome-messages", "first-purchase-incentive"],
     icon: "Shirt",
   },
   {
@@ -475,7 +248,7 @@ export const INDUSTRIES: IndustryItem[] = [
       "Shoppers needing ingredient and shade recommendations",
       "Building repeat loyalty after first purchase",
     ],
-    recommendedModules: ["reorder-reminders", "birthday-wishes", "ai-sales-assistant", "surveys-reviews"],
+    recommendedModules: ["reorder-reminders", "birthday-wishes", "chat-flows", "surveys-reviews"],
     icon: "Sparkles",
   },
   {
@@ -487,7 +260,7 @@ export const INDUSTRIES: IndustryItem[] = [
       "Complex delivery scheduling and shipment tracking",
       "Helping shoppers visualize room combinations",
     ],
-    recommendedModules: ["chat-flows", "shipping-updates", "pushtag-galleries", "exit-intent-survey"],
+    recommendedModules: ["chat-flows", "shipping-updates", "welcome-messages", "cart-recovery"],
     icon: "Armchair",
   },
   {
@@ -499,7 +272,7 @@ export const INDUSTRIES: IndustryItem[] = [
       "High support volume around order and warranty tracking",
       "Rapid stock fluctuations on popular SKUs",
     ],
-    recommendedModules: ["ai-search", "order-tracking", "inventory-alerts", "cart-recovery"],
+    recommendedModules: ["welcome-messages", "order-tracking", "back-in-stock-alerts", "cart-recovery"],
     icon: "Smartphone",
   },
   {
@@ -511,7 +284,7 @@ export const INDUSTRIES: IndustryItem[] = [
       "Communicating time-sensitive fresh deals quickly",
       "Real-time delivery status expectations",
     ],
-    recommendedModules: ["reorder-reminders", "bulk-messaging", "order-tracking", "discount-ticker"],
+    recommendedModules: ["reorder-reminders", "bulk-messaging", "order-tracking", "first-purchase-incentive"],
     icon: "ShoppingBasket",
   },
   {
@@ -523,7 +296,7 @@ export const INDUSTRIES: IndustryItem[] = [
       "High customer lifetime value when retained properly",
       "Cross-selling treats and accessories",
     ],
-    recommendedModules: ["reorder-reminders", "purchase-anniversary", "product-recommendations", "win-back"],
+    recommendedModules: ["reorder-reminders", "purchase-anniversary", "reorder-reminders", "win-back"],
     icon: "PawPrint",
   },
   {
@@ -535,7 +308,7 @@ export const INDUSTRIES: IndustryItem[] = [
       "Re-engaging off-season customers",
       "Highlighting best-selling gear per category",
     ],
-    recommendedModules: ["cart-recovery", "win-back", "featured-products", "ai-search"],
+    recommendedModules: ["cart-recovery", "win-back", "bulk-messaging", "welcome-messages"],
     icon: "Dumbbell",
   },
   {
@@ -547,7 +320,7 @@ export const INDUSTRIES: IndustryItem[] = [
       "High-trust purchase decisions needing fast answers",
       "Showcasing visual collections cleanly",
     ],
-    recommendedModules: ["birthday-wishes", "purchase-anniversary", "chat-flows", "lead-capture-popups"],
+    recommendedModules: ["birthday-wishes", "purchase-anniversary", "chat-flows", "welcome-messages"],
     icon: "Gem",
   },
   {
@@ -559,7 +332,7 @@ export const INDUSTRIES: IndustryItem[] = [
       "Driving repeat direct orders instead of high-fee aggregators",
       "Collecting post-meal feedback fast",
     ],
-    recommendedModules: ["order-tracking", "bulk-messaging", "surveys-reviews", "campaign-alerts"],
+    recommendedModules: ["order-tracking", "bulk-messaging", "surveys-reviews", "bulk-messaging"],
     icon: "UtensilsCrossed",
   },
   {
@@ -571,7 +344,7 @@ export const INDUSTRIES: IndustryItem[] = [
       "Driving direct bookings with on-site incentives",
       "Gathering verified guest reviews after checkout",
     ],
-    recommendedModules: ["chat-flows", "welcome-messages", "surveys-reviews", "lead-capture-popups"],
+    recommendedModules: ["chat-flows", "welcome-messages", "surveys-reviews", "welcome-messages"],
     icon: "Building2",
   },
   {
@@ -583,7 +356,7 @@ export const INDUSTRIES: IndustryItem[] = [
       "Notifying buyers when bulk materials restock",
       "Coordinating freight and delivery milestones",
     ],
-    recommendedModules: ["chat-flows", "shipping-updates", "inventory-alerts", "lead-capture-popups"],
+    recommendedModules: ["chat-flows", "shipping-updates", "back-in-stock-alerts", "welcome-messages"],
     icon: "HardHat",
   },
   {
@@ -595,7 +368,7 @@ export const INDUSTRIES: IndustryItem[] = [
       "Service and maintenance interval reminders",
       "Order and dispatch updates for spare parts",
     ],
-    recommendedModules: ["ai-search", "reorder-reminders", "order-tracking", "chat-flows"],
+    recommendedModules: ["welcome-messages", "reorder-reminders", "order-tracking", "chat-flows"],
     icon: "Car",
   },
 ];
@@ -739,12 +512,12 @@ export const FAQ_ITEMS = [
   {
     question: "How does BikriChat's per-module pricing and 14-day trial work?",
     answer:
-      "Every WhatsApp automation module and on-site conversion widget can be enabled independently. You only activate the modules your store needs, and each module includes a 14-day trial period tracked directly in your Billing dashboard.",
+      "Every messaging automation module can be enabled independently. You only activate the modules your store needs, and each module includes a 14-day trial period tracked directly in your Billing dashboard.",
   },
   {
     question: "How do I connect my e-commerce store to BikriChat?",
     answer:
-      "During onboarding you create a store workspace, which generates a dedicated Webhook Secret, API Key, and a lightweight asynchronous JavaScript embed snippet. Any storefront can send customer, cart, order, and shipment events via webhooks and load on-site widgets with a single script tag.",
+      "During onboarding you create a store workspace, which generates a dedicated Webhook Secret and API Key so any storefront can send customer, cart, order, and shipment events via idempotent webhooks.",
   },
   {
     question: "Can I keep using my existing WhatsApp Business app number?",
@@ -755,11 +528,6 @@ export const FAQ_ITEMS = [
     question: "How does BikriChat handle consent, opt-outs, and GDPR/KVKK compliance?",
     answer:
       "BikriChat includes per-customer channel consent tracking, opt-in evidence logs, automatic opt-out keyword handling (STOP/UNSUBSCRIBE), a public /unsubscribe preference page, quiet hours, frequency caps, and GDPR/KVKK data export and deletion workflows.",
-  },
-  {
-    question: "Will the on-site widgets slow down my online store?",
-    answer:
-      "No. The embeddable widget script loads asynchronously with minimal footprint, only rendering the widgets you have enabled and matching your page, device, and visitor targeting rules.",
   },
   {
     question: "Which languages and regions are supported?",
