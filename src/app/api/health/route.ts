@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { neon } from "@neondatabase/serverless";
+import { isChatbotEnabled } from "@/lib/chatbot";
 import { getConfiguredChannels } from "@/lib/metaMessaging";
 
 export async function GET() {
@@ -29,6 +30,7 @@ export async function GET() {
       messenger: channels.messenger,
       instagram: channels.instagram,
       whatsappCloudApi: channels.whatsapp,
+      chatbotEnabled: isChatbotEnabled(),
       channelPriority: channels.priority,
     },
   });

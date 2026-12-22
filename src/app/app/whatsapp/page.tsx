@@ -391,6 +391,9 @@ export default function WhatsAppAppPage() {
                             headers: { "Content-Type": "application/json" },
                             body: JSON.stringify({
                               action: "suggest_reply",
+                              channel: activeThread.channel,
+                              senderId: activeThread.senderId,
+                              senderName: activeThread.senderName,
                               lastMessage: lastInbound?.body || activeThread.lastMessage || "Hello",
                             }),
                           });

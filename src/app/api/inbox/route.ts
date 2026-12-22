@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import { getSessionUser } from "@/lib/auth";
-import { askGeminiAssistant } from "@/lib/ai";
+import { generateChatbotReply } from "@/lib/chatbot";
 import { generateId, readDbAsync, writeDbAsync } from "@/lib/db";
 import { sendChannelMessage } from "@/lib/metaMessaging";
 import { ConversationMessage, MessagingChannel } from "@/lib/types";
@@ -84,12 +84,36 @@ export async function POST(req: Request) {
     const body = await req.json();
     const db = await readDbAsync();
 
-    // LLM-ready reply draft hook (uses local assistant now; swap askGeminiAssistant for any LLM later)
+    // LLM-ready reply draft hook (uses configured LLM/chatbot or local fallback)
     if (body.action === "suggest_reply") {
       const tenant = db.tenants.find((t) => t.id === user.tenantId);
-      const lastMsg = String(body.lastMessage || "Hello");
-      const draft = await askGeminiAssistant(lastMsg, tenant?.name);
-      return NextResponse.json({ draft });
+      const store = db.stores.find((s) => s.tenantId === user.tenantId);
+      const channel = (body.channel || "messenger") as MessagingChannel;
+      const senderId = String(body.senderId || "");
+      const history = senderId
+        ? db.messages
+            .filter((m) => m.tenantId === user.tenantId && m.channel === channel && m.senderId === senderId)
+            .slice(-10)
+            .map((m) => ({
+              role: (m.direction === "inbound" ? "customer" : "assistant") as "customer" | "assistant",
+              text: m.body,
+            }))
+        : [];
+
+      const result = await generateChatbotReply(
+        {
+          tenantId: user.tenantId,
+          tenantName: tenant?.name,
+          storeDomain: store?.domain,
+          channel,
+          senderId: senderId || "draft",
+          senderName: String(body.senderName || "Customer"),
+          incomingMessage: String(body.lastMessage || "Hello"),
+          history,
+        },
+        { allowLocalFallback: true }
+      );
+      return NextResponse.json({ draft: result.reply, provider: result.provider });
     }
 
     const channel = String(body.channel || "messenger") as MessagingChannel;

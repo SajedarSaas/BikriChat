@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { generateChatbotReply, isChatbotEnabled } from "@/lib/chatbot";
 import { generateId, readDbAsync, writeDbAsync } from "@/lib/db";
 import { sendChannelMessage } from "@/lib/metaMessaging";
 import { MessagingChannel } from "@/lib/types";
@@ -129,6 +130,7 @@ export async function POST(req: Request) {
         }
 
         // Evaluate enabled Chat Flows (supports comma-separated keywords and "*" catch-all)
+        let handledByFlow = false;
         const chatFlows = db.whatsappModules.filter(
           (m) => m.moduleSlug === "chat-flows" && m.enabled && m.chatFlowRules?.length
         );
@@ -146,6 +148,7 @@ export async function POST(req: Request) {
           const fallbackMatch = flow.chatFlowRules?.find((r) => r.keyword.trim() === "*");
           const matched = specificMatch || fallbackMatch;
           if (matched) {
+            handledByFlow = true;
             const sendRes = await sendChannelMessage(channel, senderId, matched.reply);
             db.messages.push({
               id: generateId("cmsg"),
@@ -178,6 +181,64 @@ export async function POST(req: Request) {
               updatedAt: now,
             });
             break;
+          }
+        }
+
+        // If no Chat Flow rule matched and an external LLM / Chatbot is configured, auto-reply via LLM
+        if (!handledByFlow && isChatbotEnabled()) {
+          const tenant = db.tenants.find((t) => t.id === tenantId);
+          const store = db.stores.find((s) => s.tenantId === tenantId);
+          const history = db.messages
+            .filter((m) => m.tenantId === tenantId && m.channel === channel && m.senderId === senderId)
+            .slice(-11, -1)
+            .map((m) => ({
+              role: (m.direction === "inbound" ? "customer" : "assistant") as "customer" | "assistant",
+              text: m.body,
+            }));
+
+          const aiRes = await generateChatbotReply({
+            tenantId,
+            tenantName: tenant?.name,
+            storeDomain: store?.domain,
+            channel,
+            senderId,
+            senderName,
+            incomingMessage: textBody,
+            history,
+          });
+
+          if (aiRes.reply) {
+            const sendRes = await sendChannelMessage(channel, senderId, aiRes.reply);
+            db.messages.push({
+              id: generateId("cmsg"),
+              tenantId,
+              customerId: customer?.id,
+              channel,
+              senderId,
+              senderName,
+              direction: "outbound",
+              body: aiRes.reply,
+              status: sendRes.ok ? "sent" : "failed",
+              replySource: "llm",
+              error: sendRes.error,
+              createdAt: now,
+            });
+            db.messageJobs.unshift({
+              id: generateId("msg"),
+              tenantId,
+              customerId: customer?.id,
+              channel,
+              recipientPhone: senderId,
+              moduleSlug: "ai-chatbot",
+              body: aiRes.reply,
+              status: sendRes.ok ? "sent" : sendRes.skipped ? "queued" : "failed",
+              attempts: 1,
+              maxAttempts: 3,
+              attributedRevenue: 0,
+              lastError: sendRes.error,
+              createdAt: now,
+              updatedAt: now,
+            });
           }
         }
       }
