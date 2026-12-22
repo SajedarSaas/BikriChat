@@ -160,17 +160,6 @@ export interface ConversationMessage {
   createdAt: string;
 }
 
-export interface ConsentLog {
-  id: string;
-  tenantId?: string;
-  identifier: string; // phone, email, PSID, or IGSID
-  channel: "messenger" | "instagram" | "whatsapp" | "email" | "sms" | "all";
-  status: "opted_in" | "opted_out";
-  source: "unsubscribe_page" | "keyword" | "merchant_admin" | "contact_form";
-  evidence: string;
-  createdAt: string;
-}
-
 export interface ModuleSubscription {
   id: string;
   tenantId: string;
@@ -262,7 +251,6 @@ export interface DatabaseSchema {
   templates: MessageTemplate[];
   messageJobs: MessageJob[];
   messages: ConversationMessage[];
-  consentLogs: ConsentLog[];
   subscriptions: ModuleSubscription[];
   invoices: Invoice[];
   auditLogs: AuditLog[];

@@ -12,7 +12,6 @@ import {
   MessageCircle,
   Settings,
   Shield,
-  ShieldCheck,
   Store,
   Users,
 } from "lucide-react";
@@ -42,7 +41,6 @@ export function AppShell({ user, tenantName, children }: AppShellProps) {
     { href: "/app/onboarding", label: dict.appNav.stores, icon: Store },
     { href: "/app/whatsapp", label: dict.appNav.whatsapp, icon: MessageCircle },
     { href: "/app/customers", label: dict.appNav.customers, icon: Users },
-    { href: "/app/consent", label: dict.appNav.consent, icon: ShieldCheck },
     { href: "/app/billing", label: dict.appNav.billing, icon: CreditCard },
     { href: "/app/settings", label: dict.appNav.settings, icon: Settings },
   ];

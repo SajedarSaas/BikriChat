@@ -88,19 +88,6 @@ export async function POST(req: Request) {
     };
     db.customers.unshift(customer);
 
-    db.consentLogs.unshift({
-      id: generateId("cns"),
-      tenantId: user.tenantId,
-      identifier: messengerId || instagramId || phone,
-      channel: messengerId ? "messenger" : instagramId ? "instagram" : "whatsapp",
-      status: (messengerId ? messengerConsent : instagramId ? instagramConsent : whatsappConsent)
-        ? "opted_in"
-        : "opted_out",
-      source: "merchant_admin",
-      evidence: `Customer added by ${user.email}`,
-      createdAt: now,
-    });
-
     appendAuditLog(db, {
       tenantId: user.tenantId,
       userId: user.id,

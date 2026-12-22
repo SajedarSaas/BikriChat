@@ -63,15 +63,6 @@ export async function POST(req: Request) {
                 c.consentUpdatedAt = now;
               }
             }
-            db.consentLogs.unshift({
-              id: generateId("cns"),
-              identifier: `+${fromPhone}`,
-              channel: "whatsapp",
-              status: "opted_out",
-              source: "keyword",
-              evidence: `Meta WhatsApp inbound keyword "${upper}"`,
-              createdAt: now,
-            });
             continue;
           }
 

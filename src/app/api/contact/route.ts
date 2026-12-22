@@ -52,18 +52,6 @@ export async function POST(req: Request) {
     };
     db.contactSubmissions.unshift(submission);
 
-    if (marketingConsent) {
-      db.consentLogs.unshift({
-        id: generateId("cns"),
-        identifier: email,
-        channel: "all",
-        status: "opted_in",
-        source: "contact_form",
-        evidence: "Optional marketing consent checkbox checked on public contact form",
-        createdAt: now,
-      });
-    }
-
     await writeDbAsync(db);
     return NextResponse.json({ ok: true, id: submission.id }, { status: 201 });
   } catch {

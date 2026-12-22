@@ -54,7 +54,6 @@ export function Footer() {
               <li><Link href="/#industries" className="hover:text-emerald-400">Industries</Link></li>
               <li><Link href="/tools/whatsapp-button-generator" className="hover:text-emerald-400">WhatsApp Button Generator</Link></li>
               <li><Link href="/tools/cart-recovery-calculator" className="hover:text-emerald-400">Cart Recovery Calculator</Link></li>
-              <li><Link href="/unsubscribe" className="hover:text-emerald-400">Communication Preferences</Link></li>
             </ul>
           </div>
 
@@ -89,7 +88,6 @@ export function Footer() {
         <div className="mt-12 flex flex-col items-center justify-between gap-4 border-t border-slate-800 pt-6 text-xs text-slate-500 sm:flex-row">
           <p>© {new Date().getFullYear()} BikriChat. All rights reserved.</p>
           <div className="flex items-center gap-4">
-            <Link href="/unsubscribe" className="hover:text-slate-300">Unsubscribe / Opt-out</Link>
             <Link href="/llms.txt" className="hover:text-slate-300">llms.txt</Link>
             <Link href="/sitemap.xml" className="hover:text-slate-300">Sitemap</Link>
           </div>

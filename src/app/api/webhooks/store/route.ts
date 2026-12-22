@@ -44,16 +44,6 @@ export async function POST(req: Request) {
             c.consentUpdatedAt = now;
           }
         }
-        db.consentLogs.unshift({
-          id: generateId("cns"),
-          tenantId: store.tenantId,
-          identifier: phone,
-          channel: "whatsapp",
-          status: "opted_out",
-          source: "keyword",
-          evidence: `Inbound keyword "${text}" received via webhook`,
-          createdAt: now,
-        });
         await writeDbAsync(db);
         return NextResponse.json({ ok: true, optedOut: true });
       }

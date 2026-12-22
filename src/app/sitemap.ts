@@ -13,7 +13,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/faq",
     "/blog",
     "/customer-stories",
-    "/unsubscribe",
     "/tools/whatsapp-button-generator",
     "/tools/cart-recovery-calculator",
     "/login",

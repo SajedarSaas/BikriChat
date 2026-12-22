@@ -24,7 +24,6 @@ function createEmptyDb(): DatabaseSchema {
     templates: [],
     messageJobs: [],
     messages: [],
-    consentLogs: [],
     subscriptions: [],
     invoices: [],
     auditLogs: [],

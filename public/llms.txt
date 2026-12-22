@@ -28,6 +28,5 @@
 - WhatsApp Button Generator (/tools/whatsapp-button-generator)
 - Cart Recovery Calculator (/tools/cart-recovery-calculator)
 
-## Compliance
-- Communication Preferences & Unsubscribe (/unsubscribe)
+## Legal
 - Legal & Privacy (/legal/privacy-policy, /legal/terms, /legal/dpa, /legal/commercial-messaging-rules)

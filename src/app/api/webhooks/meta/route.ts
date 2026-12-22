@@ -116,16 +116,6 @@ export async function POST(req: Request) {
             if (channel === "instagram") customer.instagramConsent = false;
             customer.consentUpdatedAt = now;
           }
-          db.consentLogs.unshift({
-            id: generateId("cns"),
-            tenantId: customer?.tenantId,
-            identifier: senderId,
-            channel,
-            status: "opted_out",
-            source: "keyword",
-            evidence: `${channel} inbound keyword "${upper}"`,
-            createdAt: now,
-          });
           continue;
         }
 

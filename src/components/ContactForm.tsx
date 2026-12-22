@@ -215,11 +215,6 @@ export function ContactForm() {
           />
           <span>
             (Optional) I consent to receive product updates and commercial communications from BikriChat.
-            You can opt out anytime at{" "}
-            <Link href="/unsubscribe" className="font-semibold text-emerald-700 underline">
-              /unsubscribe
-            </Link>
-            .
           </span>
         </label>
       </div>
