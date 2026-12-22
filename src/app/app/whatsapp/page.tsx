@@ -24,25 +24,15 @@ interface InboxThread {
 }
 
 export default function WhatsAppAppPage() {
-  const [tab, setTab] = useState<"inbox" | "modules" | "flows" | "templates" | "queue">("inbox");
+  const [tab, setTab] = useState<"inbox" | "flows" | "templates" | "queue">("inbox");
   const [threads, setThreads] = useState<InboxThread[]>([]);
   const [selectedThreadKey, setSelectedThreadKey] = useState<string>("");
   const [replyText, setReplyText] = useState("");
   const [replySending, setReplySending] = useState(false);
   const [replyStatus, setReplyStatus] = useState("");
-  const [configs, setConfigs] = useState<WhatsAppModuleConfig[]>([]);
   const [templates, setTemplates] = useState<MessageTemplate[]>([]);
   const [jobs, setJobs] = useState<MessageJob[]>([]);
   const [segments, setSegments] = useState<(Segment & { matchCount?: number })[]>([]);
-  const [editingSlug, setEditingSlug] = useState<string | null>(null);
-  const [editState, setEditState] = useState({
-    delayMinutes: 15,
-    frequencyCapPerWeek: 3,
-    quietHoursEnabled: true,
-    quietHoursStart: "22:00",
-    quietHoursEnd: "08:00",
-    couponCode: "",
-  });
 
   // Chat Flows builder state
   const [flowRules, setFlowRules] = useState<{ keyword: string; reply: string; routeTo?: string }[]>([]);
@@ -87,7 +77,6 @@ export default function WhatsAppAppPage() {
       fetch("/api/segments").then((r) => r.json()),
       fetch("/api/inbox").then((r) => r.json()),
     ]);
-    setConfigs(mRes.configs || []);
     const cf = (mRes.configs || []).find((c: WhatsAppModuleConfig) => c.moduleSlug === "chat-flows");
     setFlowRules(cf?.chatFlowRules || []);
     setTemplates(tRes.templates || []);
@@ -106,40 +95,6 @@ export default function WhatsAppAppPage() {
   useEffect(() => {
     loadAll();
   }, []);
-
-  async function toggleModule(slug: string, currentEnabled: boolean) {
-    await fetch("/api/whatsapp/modules", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ moduleSlug: slug, enabled: !currentEnabled }),
-    });
-    await loadAll();
-  }
-
-  function openConfig(slug: string) {
-    const existing = configs.find((c) => c.moduleSlug === slug);
-    setEditState({
-      delayMinutes: existing?.delayMinutes ?? 15,
-      frequencyCapPerWeek: existing?.frequencyCapPerWeek ?? 3,
-      quietHoursEnabled: existing?.quietHoursEnabled ?? true,
-      quietHoursStart: existing?.quietHoursStart ?? "22:00",
-      quietHoursEnd: existing?.quietHoursEnd ?? "08:00",
-      couponCode: existing?.couponCode ?? "",
-    });
-    setEditingSlug(slug);
-  }
-
-  async function saveConfig(e: React.FormEvent) {
-    e.preventDefault();
-    if (!editingSlug) return;
-    await fetch("/api/whatsapp/modules", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ moduleSlug: editingSlug, enabled: true, ...editState }),
-    });
-    setEditingSlug(null);
-    await loadAll();
-  }
 
   async function createTemplate(e: React.FormEvent) {
     e.preventDefault();
@@ -198,7 +153,7 @@ export default function WhatsAppAppPage() {
         </div>
 
         <div className="flex flex-wrap rounded-xl border border-slate-200 bg-white p-1">
-          {(["inbox", "modules", "flows", "templates", "queue"] as const).map((t) => (
+          {(["inbox", "flows", "templates", "queue"] as const).map((t) => (
             <button
               key={t}
               type="button"
@@ -209,8 +164,6 @@ export default function WhatsAppAppPage() {
             >
               {t === "inbox"
                 ? `Live Inbox (${threads.length})`
-                : t === "modules"
-                ? "13 Modules"
                 : t === "flows"
                 ? `Chat Flows (${flowRules.length})`
                 : t === "templates"
@@ -466,142 +419,6 @@ export default function WhatsAppAppPage() {
           </div>
         );
       })()}
-
-      {/* TAB 1: MODULES */}
-      {tab === "modules" && (
-        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {WHATSAPP_MODULES.map((mod) => {
-            const cfg = configs.find((c) => c.moduleSlug === mod.slug);
-            const enabled = Boolean(cfg?.enabled);
-            return (
-              <div key={mod.slug} className="flex flex-col justify-between rounded-2xl border border-slate-200 bg-white p-5">
-                <div>
-                  <div className="flex items-center justify-between gap-2">
-                    <span className="text-sm font-bold text-slate-950">{mod.name}</span>
-                    <button
-                      type="button"
-                      onClick={() => toggleModule(mod.slug, enabled)}
-                      className={`rounded-full px-3 py-1 text-[11px] font-bold transition ${
-                        enabled ? "bg-emerald-600 text-white" : "bg-slate-100 text-slate-600 hover:bg-slate-200"
-                      }`}
-                    >
-                      {enabled ? "Active" : "Enable"}
-                    </button>
-                  </div>
-                  <p className="mt-1.5 text-xs text-slate-600">{mod.behavior}</p>
-                  {cfg && (
-                    <div className="mt-3 flex flex-wrap gap-1.5 text-[10px] font-semibold text-slate-500">
-                      <span className="rounded bg-slate-100 px-2 py-0.5">Delay: {cfg.delayMinutes}m</span>
-                      <span className="rounded bg-slate-100 px-2 py-0.5">Cap: {cfg.frequencyCapPerWeek}/wk</span>
-                      {cfg.quietHoursEnabled && (
-                        <span className="rounded bg-slate-100 px-2 py-0.5">
-                          Quiet: {cfg.quietHoursStart}–{cfg.quietHoursEnd}
-                        </span>
-                      )}
-                    </div>
-                  )}
-                </div>
-                <div className="mt-4 flex items-center justify-between border-t border-slate-100 pt-3">
-                  <span className="text-xs font-semibold text-slate-500">${mod.monthlyPriceUsd}/mo · 14d trial</span>
-                  <button
-                    type="button"
-                    onClick={() => openConfig(mod.slug)}
-                    className="text-xs font-bold text-emerald-700 hover:underline"
-                  >
-                    Configure rules
-                  </button>
-                </div>
-              </div>
-            );
-          })}
-        </div>
-      )}
-
-      {/* Config Modal */}
-      {editingSlug && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/50 p-4">
-          <form onSubmit={saveConfig} className="w-full max-w-md space-y-4 rounded-2xl bg-white p-6 shadow-2xl">
-            <h2 className="text-lg font-bold text-slate-950">
-              Configure {WHATSAPP_MODULES.find((m) => m.slug === editingSlug)?.name}
-            </h2>
-            <div className="grid grid-cols-2 gap-3">
-              <div>
-                <label className="mb-1 block text-xs font-semibold text-slate-700">Trigger Delay (min)</label>
-                <input
-                  type="number"
-                  min={0}
-                  value={editState.delayMinutes}
-                  onChange={(e) => setEditState({ ...editState, delayMinutes: Number(e.target.value) })}
-                  className="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm"
-                />
-              </div>
-              <div>
-                <label className="mb-1 block text-xs font-semibold text-slate-700">Frequency Cap / Week</label>
-                <input
-                  type="number"
-                  min={1}
-                  value={editState.frequencyCapPerWeek}
-                  onChange={(e) => setEditState({ ...editState, frequencyCapPerWeek: Number(e.target.value) })}
-                  className="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm"
-                />
-              </div>
-            </div>
-            <label className="flex items-center gap-2 text-xs font-semibold text-slate-700">
-              <input
-                type="checkbox"
-                checked={editState.quietHoursEnabled}
-                onChange={(e) => setEditState({ ...editState, quietHoursEnabled: e.target.checked })}
-                className="accent-emerald-600"
-              />
-              Enforce Quiet Hours
-            </label>
-            <div className="grid grid-cols-2 gap-3">
-              <div>
-                <label className="mb-1 block text-xs font-semibold text-slate-700">Quiet Start</label>
-                <input
-                  type="time"
-                  value={editState.quietHoursStart}
-                  onChange={(e) => setEditState({ ...editState, quietHoursStart: e.target.value })}
-                  className="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm"
-                />
-              </div>
-              <div>
-                <label className="mb-1 block text-xs font-semibold text-slate-700">Quiet End</label>
-                <input
-                  type="time"
-                  value={editState.quietHoursEnd}
-                  onChange={(e) => setEditState({ ...editState, quietHoursEnd: e.target.value })}
-                  className="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm"
-                />
-              </div>
-            </div>
-            <div>
-              <label className="mb-1 block text-xs font-semibold text-slate-700">Optional Coupon Code</label>
-              <input
-                value={editState.couponCode}
-                onChange={(e) => setEditState({ ...editState, couponCode: e.target.value })}
-                className="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm"
-                placeholder="SAVE10"
-              />
-            </div>
-            <div className="flex justify-end gap-2 pt-2">
-              <button
-                type="button"
-                onClick={() => setEditingSlug(null)}
-                className="rounded-xl border border-slate-300 px-4 py-2 text-xs font-bold text-slate-700"
-              >
-                Cancel
-              </button>
-              <button
-                type="submit"
-                className="rounded-xl bg-emerald-600 px-4 py-2 text-xs font-bold text-white hover:bg-emerald-700"
-              >
-                Save &amp; Enable
-              </button>
-            </div>
-          </form>
-        </div>
-      )}
 
       {/* TAB 1.5: CHAT FLOWS BUILDER */}
       {tab === "flows" && (
