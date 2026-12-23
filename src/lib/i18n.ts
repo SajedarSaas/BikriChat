@@ -97,7 +97,7 @@ const EN: Dictionary = {
     badge: "Facebook, Instagram & WhatsApp Automation + On-Site Suite",
     title: "Turn Facebook, Instagram, WhatsApp & Storefront Visitors Into Repeat Sales",
     subtitle:
-      "Automate cart recovery, order tracking, shipping updates, chat flows, and high-converting on-site widgets from one multi-tenant platform. Activate only the modules your store needs.",
+      "Automate cart recovery, order tracking, chat flows, and on-site conversion widgets from one platform.",
     primaryCta: "Start 14-Day Free Trial",
     secondaryCta: "Explore All Solutions",
     trialNote: "Per-module subscriptions · 14-day free trial per module · Async storefront snippet",

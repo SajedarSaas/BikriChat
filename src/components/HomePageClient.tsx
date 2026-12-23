@@ -36,12 +36,7 @@ export function HomePageClient() {
           <div className="bg-hero-grid pointer-events-none absolute inset-0 opacity-60" />
           <div className="relative mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8 lg:py-24">
             <div className="mx-auto max-w-4xl text-center">
-              <div className="inline-flex items-center gap-2 rounded-full border border-emerald-200 bg-emerald-50 px-4 py-1.5 text-xs font-semibold text-emerald-800">
-                <Sparkles className="h-3.5 w-3.5 text-emerald-600" />
-                {dict.hero.badge}
-              </div>
-
-              <h1 className="mt-6 text-4xl font-extrabold tracking-tight text-slate-950 sm:text-5xl lg:text-6xl">
+              <h1 className="text-4xl font-extrabold tracking-tight text-slate-950 sm:text-5xl lg:text-6xl">
                 {dict.hero.title}
               </h1>
 
@@ -64,8 +59,6 @@ export function HomePageClient() {
                   {dict.hero.secondaryCta}
                 </Link>
               </div>
-
-              <p className="mt-4 text-xs font-medium text-slate-500">{dict.hero.trialNote}</p>
             </div>
 
             {/* Platform Capability Strip */}
