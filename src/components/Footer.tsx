@@ -90,6 +90,9 @@ export function Footer() {
           <div className="flex items-center gap-4">
             <Link href="/llms.txt" className="hover:text-slate-300">llms.txt</Link>
             <Link href="/sitemap.xml" className="hover:text-slate-300">Sitemap</Link>
+            <a href="https://sajedar.com" target="_blank" rel="noopener" className="hover:text-slate-300">
+              Part of Sajedar.com
+            </a>
           </div>
         </div>
       </div>
