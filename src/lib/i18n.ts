@@ -82,7 +82,7 @@ export interface Dictionary {
 
 const EN: Dictionary = {
   nav: {
-    whatsapp: "WhatsApp",
+    whatsapp: "Social & WhatsApp",
     onsite: "On-site",
     industries: "Industries",
     tools: "Free Tools",
@@ -94,8 +94,8 @@ const EN: Dictionary = {
     dashboard: "Dashboard",
   },
   hero: {
-    badge: "WhatsApp Marketing Automation & On-Site Conversion Suite",
-    title: "Turn WhatsApp & On-Site Visitors Into Repeat E-Commerce Sales",
+    badge: "Facebook, Instagram & WhatsApp Automation + On-Site Suite",
+    title: "Turn Facebook, Instagram, WhatsApp & Storefront Visitors Into Repeat Sales",
     subtitle:
       "Automate cart recovery, order tracking, shipping updates, chat flows, and high-converting on-site widgets from one multi-tenant platform. Activate only the modules your store needs.",
     primaryCta: "Start 14-Day Free Trial",
