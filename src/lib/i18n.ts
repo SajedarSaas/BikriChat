@@ -105,8 +105,8 @@ const EN: Dictionary = {
   sections: {
     journeyTitle: "Automated 6-Step Customer Journey",
     journeySubtitle: "From first welcome voucher to post-delivery review and repeat recommendations.",
-    whatsappTitle: "WhatsApp Marketing Automation",
-    whatsappSubtitle: "13 purpose-built e-commerce messaging modules with templates, quiet hours, and attribution.",
+    whatsappTitle: "Facebook, Instagram & WhatsApp Automation",
+    whatsappSubtitle: "13 purpose-built e-commerce messaging modules across Messenger, Instagram DM, and WhatsApp with templates, quiet hours, and attribution.",
     onsiteTitle: "On-Site Conversion Widgets",
     onsiteSubtitle: "Lightweight asynchronous JavaScript widgets engineered to convert store traffic without slowing pages.",
     industriesTitle: "Built for Every Commerce Vertical",

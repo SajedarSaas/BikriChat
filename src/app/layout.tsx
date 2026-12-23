@@ -10,23 +10,23 @@ for (const l of LOCALES) {
 
 export const metadata: Metadata = {
   title: {
-    default: "BikriChat — WhatsApp Marketing Automation & On-Site E-Commerce Widgets",
+    default: "BikriChat — Facebook, Instagram & WhatsApp Automation + E-Commerce Widgets",
     template: "%s | BikriChat",
   },
   description:
-    "Multi-tenant SaaS for e-commerce stores combining WhatsApp marketing automation, cart recovery, order tracking, chat flows, and lightweight on-site conversion widgets.",
+    "Multi-tenant SaaS for e-commerce stores combining Facebook Messenger, Instagram DM, and WhatsApp marketing automation, cart recovery, order tracking, and lightweight on-site conversion widgets.",
   openGraph: {
     type: "website",
     siteName: "BikriChat",
-    title: "BikriChat — WhatsApp Marketing Automation & On-Site Conversion Suite",
+    title: "BikriChat — Facebook, Instagram & WhatsApp Automation Suite",
     description:
-      "Automate WhatsApp sales journeys and deploy high-converting asynchronous storefront widgets from one platform.",
+      "Automate Facebook, Instagram, and WhatsApp sales journeys and deploy high-converting asynchronous storefront widgets from one platform.",
   },
   twitter: {
     card: "summary_large_image",
-    title: "BikriChat — WhatsApp Marketing Automation & On-Site Widgets",
+    title: "BikriChat — Facebook, Instagram & WhatsApp Automation + Widgets",
     description:
-      "Turn WhatsApp and storefront visitors into repeat e-commerce sales.",
+      "Turn Facebook, Instagram, WhatsApp, and storefront visitors into repeat e-commerce sales.",
   },
   alternates: {
     languages: languagesMap,

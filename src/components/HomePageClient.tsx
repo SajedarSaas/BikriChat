@@ -76,7 +76,7 @@ export function HomePageClient() {
                   <span className="text-sm font-bold text-slate-900">Per-Module Architecture</span>
                 </div>
                 <p className="mt-2 text-xs leading-relaxed text-slate-600">
-                  Enable only the WhatsApp flows and on-site widgets your storefront needs, each with a 14-day trial.
+                  Enable only the Facebook, Instagram &amp; WhatsApp flows and on-site widgets your storefront needs, each with a 14-day trial.
                 </p>
               </div>
               <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-xs">
@@ -212,7 +212,7 @@ export function HomePageClient() {
             <div className="max-w-2xl">
               <div className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-emerald-700">
                 <MessageCircle className="h-4 w-4" />
-                13 WhatsApp Modules
+                13 Omnichannel Modules
               </div>
               <h2 className="mt-2 text-3xl font-extrabold tracking-tight text-slate-950 sm:text-4xl">
                 {dict.sections.whatsappTitle}

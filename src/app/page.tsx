@@ -9,7 +9,7 @@ export default function HomePage() {
     applicationCategory: "BusinessApplication",
     operatingSystem: "Web",
     description:
-      "Multi-tenant SaaS for e-commerce stores combining WhatsApp marketing automation with lightweight on-site conversion widgets.",
+      "Multi-tenant SaaS for e-commerce stores combining Facebook, Instagram, and WhatsApp marketing automation with lightweight on-site conversion widgets.",
   };
 
   return (

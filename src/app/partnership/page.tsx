@@ -53,7 +53,7 @@ export default function PartnershipPage() {
             </h1>
             <p className="mt-3 text-sm leading-relaxed text-slate-600">
               Built for e-commerce agencies, systems integrators, and growth consultants. Bring
-              automated WhatsApp sales journeys and on-site conversion widgets to your client stores.
+              automated Facebook, Instagram, and WhatsApp sales journeys and on-site conversion widgets to your client stores.
             </p>
             <ul className="mt-6 space-y-3 text-sm text-slate-700">
               <li className="flex items-center gap-2.5">
