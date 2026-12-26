@@ -2,7 +2,7 @@ import type { MetadataRoute } from "next";
 import { ALL_SOLUTIONS, INDUSTRIES, LEGAL_PAGES } from "@/lib/catalog";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000";
+  const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://bikrichat.sajedar.com";
   const now = new Date();
 
   const staticRoutes = [

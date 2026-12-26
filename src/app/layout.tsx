@@ -9,6 +9,7 @@ for (const l of LOCALES) {
 }
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://bikrichat.sajedar.com"),
   title: {
     default: "BikriChat — Facebook, Instagram & WhatsApp Automation + E-Commerce Widgets",
     template: "%s | BikriChat",
@@ -17,6 +18,7 @@ export const metadata: Metadata = {
     "Multi-tenant SaaS for e-commerce stores combining Facebook Messenger, Instagram DM, and WhatsApp marketing automation, cart recovery, order tracking, and lightweight on-site conversion widgets.",
   openGraph: {
     type: "website",
+    url: "https://bikrichat.sajedar.com",
     siteName: "BikriChat",
     title: "BikriChat — Facebook, Instagram & WhatsApp Automation Suite",
     description:
@@ -29,6 +31,7 @@ export const metadata: Metadata = {
       "Turn Facebook, Instagram, WhatsApp, and storefront visitors into repeat e-commerce sales.",
   },
   alternates: {
+    canonical: "/",
     languages: languagesMap,
   },
 };
