@@ -11,24 +11,24 @@ for (const l of LOCALES) {
 export const metadata: Metadata = {
   metadataBase: new URL("https://bikrichat.sajedar.com"),
   title: {
-    default: "BikriChat — Facebook, Instagram & WhatsApp Automation + E-Commerce Widgets",
-    template: "%s | BikriChat",
+    default: "BikriChat Nepal — Self-Serve Facebook, Instagram & WhatsApp Automation",
+    template: "%s | BikriChat Nepal",
   },
   description:
-    "Multi-tenant SaaS for e-commerce stores combining Facebook Messenger, Instagram DM, and WhatsApp marketing automation, cart recovery, order tracking, and lightweight on-site conversion widgets.",
+    "Self-serve automation for Nepali online shops: Facebook PP comment auto-reply, Instagram DM flows, WhatsApp order tracking, and on-site conversion widgets with NPR pricing.",
   openGraph: {
     type: "website",
     url: "https://bikrichat.sajedar.com",
-    siteName: "BikriChat",
-    title: "BikriChat — Facebook, Instagram & WhatsApp Automation Suite",
+    siteName: "BikriChat Nepal",
+    title: "BikriChat Nepal — Facebook, Instagram & WhatsApp Automation",
     description:
-      "Automate Facebook, Instagram, and WhatsApp sales journeys and deploy high-converting asynchronous storefront widgets from one platform.",
+      "Affordable plug-and-play Facebook, Instagram, and WhatsApp sales automation built for Nepali small businesses and e-commerce stores.",
   },
   twitter: {
     card: "summary_large_image",
-    title: "BikriChat — Facebook, Instagram & WhatsApp Automation + Widgets",
+    title: "BikriChat Nepal — Facebook, Instagram & WhatsApp Automation",
     description:
-      "Turn Facebook, Instagram, WhatsApp, and storefront visitors into repeat e-commerce sales.",
+      "Turn Facebook, Instagram, WhatsApp, and storefront visitors into repeat sales in Nepal.",
   },
   alternates: {
     canonical: "/",

@@ -5,11 +5,18 @@ export default function HomePage() {
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "SoftwareApplication",
-    name: "BikriChat",
+    name: "BikriChat Nepal",
+    url: "https://bikrichat.sajedar.com",
     applicationCategory: "BusinessApplication",
     operatingSystem: "Web",
     description:
-      "Multi-tenant SaaS for e-commerce stores combining Facebook, Instagram, and WhatsApp marketing automation with lightweight on-site conversion widgets.",
+      "Self-serve automation platform for Nepali e-commerce stores combining Facebook Messenger, Instagram DM, and WhatsApp sales bots with lightweight on-site conversion widgets.",
+    offers: {
+      "@type": "Offer",
+      priceCurrency: "NPR",
+      price: "0",
+      description: "14-day free trial per module with transparent monthly NPR plans.",
+    },
   };
 
   return (
