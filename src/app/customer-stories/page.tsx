@@ -9,15 +9,41 @@ export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
   title: "Customer Stories",
-  description: "Case studies and merchant results powered by BikriChat.",
+  description: "Case studies and merchant results powered by BikriChat Nepal across Facebook, Instagram, and WhatsApp automation.",
+  alternates: {
+    canonical: "/customer-stories",
+  },
+  openGraph: {
+    type: "website",
+    url: "https://bikrichat.sajedar.com/customer-stories",
+    title: "Customer Stories | BikriChat Nepal",
+    description: "Case studies and merchant results powered by BikriChat Nepal across Facebook, Instagram, and WhatsApp automation.",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Customer Stories | BikriChat Nepal",
+    description: "Case studies and merchant results powered by BikriChat Nepal across Facebook, Instagram, and WhatsApp automation.",
+  },
 };
 
 export default async function CustomerStoriesPage() {
   const db = await readDbAsync();
   const stories = db.customerStories.filter((s) => s.published);
+  const breadcrumbLd = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Home", item: "https://bikrichat.sajedar.com" },
+      { "@type": "ListItem", position: 2, name: "Customer Stories", item: "https://bikrichat.sajedar.com/customer-stories" },
+    ],
+  };
 
   return (
     <div className="flex min-h-screen flex-col bg-slate-50">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbLd) }}
+      />
       <Navbar />
       <main className="mx-auto w-full max-w-5xl flex-1 px-4 py-16 sm:px-6 lg:px-8">
         <h1 className="text-3xl font-extrabold tracking-tight text-slate-950">Customer Stories</h1>

@@ -9,15 +9,41 @@ export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
   title: "Blog & Articles",
-  description: "E-commerce WhatsApp marketing guides and conversion articles from BikriChat.",
+  description: "E-commerce WhatsApp marketing guides, Facebook comment automation tips, and conversion articles from BikriChat Nepal.",
+  alternates: {
+    canonical: "/blog",
+  },
+  openGraph: {
+    type: "website",
+    url: "https://bikrichat.sajedar.com/blog",
+    title: "Blog & Articles | BikriChat Nepal",
+    description: "E-commerce WhatsApp marketing guides, Facebook comment automation tips, and conversion articles from BikriChat Nepal.",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Blog & Articles | BikriChat Nepal",
+    description: "E-commerce WhatsApp marketing guides, Facebook comment automation tips, and conversion articles from BikriChat Nepal.",
+  },
 };
 
 export default async function BlogPage() {
   const db = await readDbAsync();
   const posts = db.blogPosts.filter((p) => p.published);
+  const breadcrumbLd = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Home", item: "https://bikrichat.sajedar.com" },
+      { "@type": "ListItem", position: 2, name: "Blog & Articles", item: "https://bikrichat.sajedar.com/blog" },
+    ],
+  };
 
   return (
     <div className="flex min-h-screen flex-col bg-slate-50">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbLd) }}
+      />
       <Navbar />
       <main className="mx-auto w-full max-w-5xl flex-1 px-4 py-16 sm:px-6 lg:px-8">
         <h1 className="text-3xl font-extrabold tracking-tight text-slate-950">Blog &amp; Articles</h1>

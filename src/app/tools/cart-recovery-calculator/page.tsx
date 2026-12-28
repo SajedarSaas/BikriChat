@@ -59,6 +59,7 @@ export default function CartRecoveryCalculatorPage() {
                   className="w-full rounded-xl border border-slate-300 bg-white px-3 py-2.5 text-sm"
                 >
                   <option value="$">USD ($)</option>
+                  <option value="NPR ">NPR (Rs.)</option>
                   <option value="€">EUR (€)</option>
                   <option value="₺">TRY (₺)</option>
                   <option value="£">GBP (£)</option>

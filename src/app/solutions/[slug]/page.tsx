@@ -19,11 +19,22 @@ export async function generateMetadata({
   const { slug } = await params;
   const solution = ALL_SOLUTIONS.find((s) => s.slug === slug);
   if (!solution) return { title: "Solution Not Found" };
+  const url = `https://bikrichat.sajedar.com/solutions/${solution.slug}`;
   return {
     title: solution.name,
-    description: solution.shortDesc,
+    description: `${solution.shortDesc} ${solution.behavior}. $${solution.monthlyPriceUsd}/mo with a 14-day free trial.`,
+    alternates: {
+      canonical: `/solutions/${solution.slug}`,
+    },
     openGraph: {
-      title: `${solution.name} | BikriChat`,
+      type: "website",
+      url,
+      title: `${solution.name} | BikriChat Nepal`,
+      description: solution.shortDesc,
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: `${solution.name} | BikriChat Nepal`,
       description: solution.shortDesc,
     },
   };
@@ -42,8 +53,41 @@ export default async function SolutionPage({
     (s) => s.category === solution.category && s.slug !== solution.slug
   ).slice(0, 4);
 
+  const pageUrl = `https://bikrichat.sajedar.com/solutions/${solution.slug}`;
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: "Home", item: "https://bikrichat.sajedar.com" },
+          { "@type": "ListItem", position: 2, name: "Solutions", item: "https://bikrichat.sajedar.com/#whatsapp-solutions" },
+          { "@type": "ListItem", position: 3, name: solution.name, item: pageUrl },
+        ],
+      },
+      {
+        "@type": "SoftwareApplication",
+        name: `${solution.name} — BikriChat Nepal`,
+        url: pageUrl,
+        applicationCategory: "BusinessApplication",
+        operatingSystem: "Web",
+        description: `${solution.shortDesc} ${solution.behavior}.`,
+        offers: {
+          "@type": "Offer",
+          price: String(solution.monthlyPriceUsd),
+          priceCurrency: "USD",
+          description: `$${solution.monthlyPriceUsd}/mo per module with a 14-day free trial and local NPR billing option for Nepal.`,
+        },
+      },
+    ],
+  };
+
   return (
     <div className="flex min-h-screen flex-col bg-white">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      />
       <Navbar />
 
       <main className="flex-1">

@@ -1,32 +1,69 @@
-# BikriChat
+# BikriChat Nepal
 
-> Multi-tenant SaaS for e-commerce stores specializing in Facebook Messenger, Instagram DM, and WhatsApp marketing automation.
+> Self-serve Facebook Messenger, Instagram DM, and WhatsApp sales automation platform built for Nepali online shops and global e-commerce stores. Part of Sajedar.com (https://sajedar.com).
 
-## Core Platform
-- Multi-tenant merchant workspaces with role-based access control (Merchant Admin, Team Member, Partner, Super Admin)
-- Store connection wizard with idempotent store webhooks
-- Customer database with natural-language segmentation and GDPR/KVKK consent logs
-- Per-module subscriptions with 14-day trial tracking
-- 10 languages supported including Arabic RTL
+## Overview
+- Canonical URL: https://bikrichat.sajedar.com
+- Market focus: Nepal (NPR local-friendly billing, Romanized Nepali triggers like "PP", "kati ho", "available cha", eSewa/COD workflows) while serving global online stores in 10 languages including Arabic RTL.
+- Pricing model: Per-module subscriptions ($19-$49/mo USD equivalent, with NPR billing available for Nepal), each with a 14-day free trial.
+- Compliance: Opt-in evidence logs, quiet hours, frequency caps, STOP/UNSUBSCRIBE handling, and GDPR/KVKK export & deletion controls.
 
-## Messaging Modules
-- Welcome Messages (/solutions/welcome-messages)
-- First Purchase Incentive (/solutions/first-purchase-incentive)
-- Birthday Wishes (/solutions/birthday-wishes)
-- Bulk Messaging (/solutions/bulk-messaging)
-- Purchase Anniversary (/solutions/purchase-anniversary)
-- Win-Back (/solutions/win-back)
-- Cart Recovery (/solutions/cart-recovery)
-- Back-in-Stock Alerts (/solutions/back-in-stock-alerts)
-- Order Tracking (/solutions/order-tracking)
-- Shipping Updates (/solutions/shipping-updates)
-- Reorder Reminders (/solutions/reorder-reminders)
-- Chat Flows (/solutions/chat-flows)
-- Surveys & Reviews (/solutions/surveys-reviews)
+## Nepal Landing Pages
+- [Home](https://bikrichat.sajedar.com/): Overview of Facebook, Instagram, and WhatsApp automation, 6-step customer journey, modules, industries, and FAQ.
+- [Facebook PP & Price Comment Auto-Reply Nepal](https://bikrichat.sajedar.com/pp-comment-auto-reply-facebook): Auto-reply publicly and via private DM to "PP", "price", "kati ho", "available cha", and "inbox" comments on Facebook and Instagram in Nepal.
+- [ManyChat Alternative in Nepal](https://bikrichat.sajedar.com/manychat-alternative-nepal): Comparison of BikriChat Nepal vs ManyChat highlighting NPR billing, Romanized Nepali triggers, and unified Facebook, Instagram, and WhatsApp channels.
 
-## Free Tools
-- WhatsApp Button Generator (/tools/whatsapp-button-generator)
-- Cart Recovery Calculator (/tools/cart-recovery-calculator)
+## Core Platform Pages
+- [About](https://bikrichat.sajedar.com/about)
+- [Become a Partner](https://bikrichat.sajedar.com/partnership)
+- [Contact](https://bikrichat.sajedar.com/contact)
+- [FAQ](https://bikrichat.sajedar.com/faq)
+- [Blog & Articles](https://bikrichat.sajedar.com/blog)
+- [Customer Stories](https://bikrichat.sajedar.com/customer-stories)
 
-## Legal
-- Legal & Privacy (/legal/privacy-policy, /legal/terms, /legal/dpa, /legal/commercial-messaging-rules)
+## Messaging Automation Modules (13)
+- [Welcome Messages](https://bikrichat.sajedar.com/solutions/welcome-messages): Greet new members on WhatsApp the moment they sign up ($19/mo).
+- [First Purchase Incentive](https://bikrichat.sajedar.com/solutions/first-purchase-incentive): Convert registered visitors who haven't placed their first order ($24/mo).
+- [Birthday Wishes](https://bikrichat.sajedar.com/solutions/birthday-wishes): Celebrate customer birthdays with a personal note and optional voucher ($19/mo).
+- [Bulk Messaging](https://bikrichat.sajedar.com/solutions/bulk-messaging): Broadcast targeted campaigns to chosen customer segments at scale ($49/mo).
+- [Purchase Anniversary](https://bikrichat.sajedar.com/solutions/purchase-anniversary): Re-engage loyal buyers on the anniversary of their first order ($19/mo).
+- [Win-Back](https://bikrichat.sajedar.com/solutions/win-back): Bring lapsed shoppers back with timely reminders and offers ($29/mo).
+- [Cart Recovery](https://bikrichat.sajedar.com/solutions/cart-recovery): Recover abandoned checkouts with a direct View Cart button and voucher ($39/mo).
+- [Back-in-Stock Alerts](https://bikrichat.sajedar.com/solutions/back-in-stock-alerts): Notify waitlisted shoppers on WhatsApp the instant a product restocks ($24/mo).
+- [Order Tracking](https://bikrichat.sajedar.com/solutions/order-tracking): Keep buyers informed with real-time order status updates ($24/mo).
+- [Shipping Updates](https://bikrichat.sajedar.com/solutions/shipping-updates): Deliver shipment dispatch notifications with live tracking links ($24/mo).
+- [Reorder Reminders](https://bikrichat.sajedar.com/solutions/reorder-reminders): Remind customers to replenish consumables right before they run out ($29/mo).
+- [Chat Flows](https://bikrichat.sajedar.com/solutions/chat-flows): Route incoming WhatsApp messages automatically by rules or questions ($39/mo).
+- [Surveys & Reviews](https://bikrichat.sajedar.com/solutions/surveys-reviews): Collect post-delivery feedback and product reviews directly inside WhatsApp ($24/mo).
+
+## Industries (12)
+- [Fashion & Apparel](https://bikrichat.sajedar.com/industries/fashion-apparel)
+- [Beauty & Care](https://bikrichat.sajedar.com/industries/beauty-care)
+- [Furniture & Home](https://bikrichat.sajedar.com/industries/furniture-home)
+- [Electronics](https://bikrichat.sajedar.com/industries/electronics)
+- [Grocery](https://bikrichat.sajedar.com/industries/grocery)
+- [Pet Stores](https://bikrichat.sajedar.com/industries/pet-stores)
+- [Sports & Outdoor](https://bikrichat.sajedar.com/industries/sports-outdoor)
+- [Jewelry & Accessories](https://bikrichat.sajedar.com/industries/jewelry-accessories)
+- [Restaurants](https://bikrichat.sajedar.com/industries/restaurants)
+- [Hotels](https://bikrichat.sajedar.com/industries/hotels)
+- [Construction](https://bikrichat.sajedar.com/industries/construction)
+- [Automotive](https://bikrichat.sajedar.com/industries/automotive)
+
+## Free E-Commerce Tools (2)
+- [WhatsApp Button Generator](https://bikrichat.sajedar.com/tools/whatsapp-button-generator): Generate a customizable floating WhatsApp chat widget and direct wa.me link.
+- [Cart Recovery Calculator](https://bikrichat.sajedar.com/tools/cart-recovery-calculator): Estimate recoverable monthly and annual revenue in USD, NPR, EUR, GBP, TRY, AED, or SAR.
+
+## Legal & Trust (8)
+- [Privacy Policy](https://bikrichat.sajedar.com/legal/privacy-policy)
+- [Terms of Service](https://bikrichat.sajedar.com/legal/terms)
+- [Data Processing Agreement (DPA)](https://bikrichat.sajedar.com/legal/dpa)
+- [Acceptable Use Policy](https://bikrichat.sajedar.com/legal/acceptable-use)
+- [Subprocessors](https://bikrichat.sajedar.com/legal/subprocessors)
+- [Data Protection](https://bikrichat.sajedar.com/legal/data-protection)
+- [Commercial Messaging Rules](https://bikrichat.sajedar.com/legal/commercial-messaging-rules)
+- [Cookie Policy](https://bikrichat.sajedar.com/legal/cookie-policy)
+
+## Discovery
+- Sitemap: https://bikrichat.sajedar.com/sitemap.xml
+- Robots: https://bikrichat.sajedar.com/robots.txt

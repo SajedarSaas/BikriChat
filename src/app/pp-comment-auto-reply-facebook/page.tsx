@@ -8,6 +8,19 @@ export const metadata: Metadata = {
   description:
     "Automatically reply to 'PP', 'Price?', and 'Available?' comments on Facebook and Instagram in Nepal, sending instant DM prices in NPR.",
   alternates: { canonical: "/pp-comment-auto-reply-facebook" },
+  openGraph: {
+    type: "website",
+    url: "https://bikrichat.sajedar.com/pp-comment-auto-reply-facebook",
+    title: "Facebook PP & Price Comment Auto-Reply Tool Nepal | BikriChat Nepal",
+    description:
+      "Automatically reply to 'PP', 'Price?', and 'Available?' comments on Facebook and Instagram in Nepal, sending instant DM prices in NPR.",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Facebook PP & Price Comment Auto-Reply Tool Nepal | BikriChat Nepal",
+    description:
+      "Auto-reply to 'PP', 'kati ho', and 'available cha' comments on Facebook & Instagram with instant NPR DM prices.",
+  },
 };
 
 const FAQS = [
@@ -22,21 +35,37 @@ const FAQS = [
 ];
 
 export default function PpAutoReplyPage() {
-  const faqSchema = {
+  const jsonLd = {
     "@context": "https://schema.org",
-    "@type": "FAQPage",
-    mainEntity: FAQS.map((f) => ({
-      "@type": "Question",
-      name: f.q,
-      acceptedAnswer: { "@type": "Answer", text: f.a },
-    })),
+    "@graph": [
+      {
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: "Home", item: "https://bikrichat.sajedar.com" },
+          {
+            "@type": "ListItem",
+            position: 2,
+            name: "Facebook PP & Price Comment Auto-Reply",
+            item: "https://bikrichat.sajedar.com/pp-comment-auto-reply-facebook",
+          },
+        ],
+      },
+      {
+        "@type": "FAQPage",
+        mainEntity: FAQS.map((f) => ({
+          "@type": "Question",
+          name: f.q,
+          acceptedAnswer: { "@type": "Answer", text: f.a },
+        })),
+      },
+    ],
   };
 
   return (
     <div className="flex min-h-screen flex-col bg-white">
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
       <Navbar />
       <main className="mx-auto max-w-4xl flex-1 px-4 py-16 sm:px-6">

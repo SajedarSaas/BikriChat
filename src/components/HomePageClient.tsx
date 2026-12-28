@@ -59,6 +59,23 @@ export function HomePageClient() {
                   {dict.hero.secondaryCta}
                 </Link>
               </div>
+
+              <div className="mt-5 flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-xs font-semibold text-emerald-800">
+                <Link
+                  href="/pp-comment-auto-reply-facebook"
+                  className="inline-flex items-center gap-1 underline decoration-emerald-400 underline-offset-4 transition hover:text-emerald-600"
+                >
+                  <Sparkles className="h-3.5 w-3.5" />
+                  Facebook PP &amp; Price Auto-Reply for Nepal
+                </Link>
+                <span className="hidden text-slate-300 sm:inline">•</span>
+                <Link
+                  href="/manychat-alternative-nepal"
+                  className="inline-flex items-center gap-1 underline decoration-emerald-400 underline-offset-4 transition hover:text-emerald-600"
+                >
+                  ManyChat Alternative in Nepal (NPR Billing)
+                </Link>
+              </div>
             </div>
 
             {/* Platform Capability Strip */}

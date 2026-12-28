@@ -296,7 +296,7 @@ export const INDUSTRIES: IndustryItem[] = [
       "High customer lifetime value when retained properly",
       "Cross-selling treats and accessories",
     ],
-    recommendedModules: ["reorder-reminders", "purchase-anniversary", "reorder-reminders", "win-back"],
+    recommendedModules: ["reorder-reminders", "purchase-anniversary", "win-back"],
     icon: "PawPrint",
   },
   {
@@ -332,7 +332,7 @@ export const INDUSTRIES: IndustryItem[] = [
       "Driving repeat direct orders instead of high-fee aggregators",
       "Collecting post-meal feedback fast",
     ],
-    recommendedModules: ["order-tracking", "bulk-messaging", "surveys-reviews", "bulk-messaging"],
+    recommendedModules: ["order-tracking", "bulk-messaging", "surveys-reviews"],
     icon: "UtensilsCrossed",
   },
   {
@@ -344,7 +344,7 @@ export const INDUSTRIES: IndustryItem[] = [
       "Driving direct bookings with on-site incentives",
       "Gathering verified guest reviews after checkout",
     ],
-    recommendedModules: ["chat-flows", "welcome-messages", "surveys-reviews", "welcome-messages"],
+    recommendedModules: ["chat-flows", "welcome-messages", "surveys-reviews"],
     icon: "Building2",
   },
   {

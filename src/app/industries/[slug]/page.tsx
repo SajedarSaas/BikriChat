@@ -19,9 +19,24 @@ export async function generateMetadata({
   const { slug } = await params;
   const industry = INDUSTRIES.find((i) => i.slug === slug);
   if (!industry) return { title: "Industry Not Found" };
+  const url = `https://bikrichat.sajedar.com/industries/${industry.slug}`;
   return {
     title: `${industry.name} Solutions`,
     description: industry.shortDesc,
+    alternates: {
+      canonical: `/industries/${industry.slug}`,
+    },
+    openGraph: {
+      type: "website",
+      url,
+      title: `${industry.name} Solutions | BikriChat Nepal`,
+      description: industry.shortDesc,
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: `${industry.name} Solutions | BikriChat Nepal`,
+      description: industry.shortDesc,
+    },
   };
 }
 
@@ -38,8 +53,23 @@ export default async function IndustryPage({
     industry.recommendedModules.includes(s.slug)
   );
 
+  const pageUrl = `https://bikrichat.sajedar.com/industries/${industry.slug}`;
+  const breadcrumbLd = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Home", item: "https://bikrichat.sajedar.com" },
+      { "@type": "ListItem", position: 2, name: "Industries", item: "https://bikrichat.sajedar.com/#industries" },
+      { "@type": "ListItem", position: 3, name: industry.name, item: pageUrl },
+    ],
+  };
+
   return (
     <div className="flex min-h-screen flex-col bg-white">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbLd) }}
+      />
       <Navbar />
 
       <main className="flex-1">

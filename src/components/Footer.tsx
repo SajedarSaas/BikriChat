@@ -51,6 +51,8 @@ export function Footer() {
             <h3 className="text-xs font-bold uppercase tracking-wider text-white">Platform</h3>
             <ul className="mt-4 space-y-2.5 text-sm">
               <li><Link href="/#whatsapp-solutions" className="hover:text-emerald-400">Messaging Automation</Link></li>
+              <li><Link href="/pp-comment-auto-reply-facebook" className="hover:text-emerald-400">Facebook PP Auto-Reply</Link></li>
+              <li><Link href="/manychat-alternative-nepal" className="hover:text-emerald-400">ManyChat Alternative Nepal</Link></li>
               <li><Link href="/#industries" className="hover:text-emerald-400">Industries</Link></li>
               <li><Link href="/tools/whatsapp-button-generator" className="hover:text-emerald-400">WhatsApp Button Generator</Link></li>
               <li><Link href="/tools/cart-recovery-calculator" className="hover:text-emerald-400">Cart Recovery Calculator</Link></li>

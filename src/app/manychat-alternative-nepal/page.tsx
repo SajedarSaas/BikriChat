@@ -8,11 +8,69 @@ export const metadata: Metadata = {
   description:
     "Looking for a ManyChat alternative in Nepal? BikriChat Nepal supports Romanized Nepali replies, Facebook, Instagram, and WhatsApp flows with local NPR billing.",
   alternates: { canonical: "/manychat-alternative-nepal" },
+  openGraph: {
+    type: "website",
+    url: "https://bikrichat.sajedar.com/manychat-alternative-nepal",
+    title: "ManyChat Alternative in Nepal (Romanized Nepali + NPR Billing) | BikriChat Nepal",
+    description:
+      "Looking for a ManyChat alternative in Nepal? BikriChat Nepal supports Romanized Nepali replies, Facebook, Instagram, and WhatsApp flows with local NPR billing.",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "ManyChat Alternative in Nepal | BikriChat Nepal",
+    description:
+      "Romanized Nepali triggers, Facebook, Instagram, and WhatsApp flows with local NPR billing.",
+  },
 };
 
+const FAQS = [
+  {
+    q: "Why switch from ManyChat to BikriChat Nepal?",
+    a: "BikriChat Nepal removes the hassle of USD international cards by offering local NPR-friendly billing alongside built-in triggers for Romanized Nepali comments like 'PP', 'kati ho', and 'available cha'.",
+  },
+  {
+    q: "Does BikriChat Nepal cover Facebook, Instagram, and WhatsApp together?",
+    a: "Yes. You can automate Facebook Messenger, Instagram DM comment replies, and WhatsApp order/cart workflows from a single self-serve workspace without complex per-channel add-ons.",
+  },
+  {
+    q: "Can I test BikriChat Nepal before paying?",
+    a: "Every messaging automation module comes with a 14-day free trial tracked directly in your Billing dashboard.",
+  },
+];
+
 export default function ManychatAlternativePage() {
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: "Home", item: "https://bikrichat.sajedar.com" },
+          {
+            "@type": "ListItem",
+            position: 2,
+            name: "ManyChat Alternative in Nepal",
+            item: "https://bikrichat.sajedar.com/manychat-alternative-nepal",
+          },
+        ],
+      },
+      {
+        "@type": "FAQPage",
+        mainEntity: FAQS.map((f) => ({
+          "@type": "Question",
+          name: f.q,
+          acceptedAnswer: { "@type": "Answer", text: f.a },
+        })),
+      },
+    ],
+  };
+
   return (
     <div className="flex min-h-screen flex-col bg-white">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      />
       <Navbar />
       <main className="mx-auto max-w-4xl flex-1 px-4 py-16 sm:px-6">
         <p className="text-xs font-bold uppercase tracking-wider text-emerald-700">
@@ -63,6 +121,16 @@ export default function ManychatAlternativePage() {
         >
           Try BikriChat Nepal Free
         </Link>
+
+        <section className="mt-12 space-y-4">
+          <h2 className="text-xl font-bold text-slate-950">Frequently Asked Questions</h2>
+          {FAQS.map((f) => (
+            <div key={f.q} className="rounded-xl border border-slate-200 p-5">
+              <h3 className="text-sm font-bold text-slate-900">{f.q}</h3>
+              <p className="mt-1.5 text-sm text-slate-600">{f.a}</p>
+            </div>
+          ))}
+        </section>
       </main>
       <Footer />
     </div>

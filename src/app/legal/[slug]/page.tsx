@@ -19,9 +19,24 @@ export async function generateMetadata({
   const { slug } = await params;
   const page = LEGAL_PAGES.find((l) => l.slug === slug);
   if (!page) return { title: "Legal Document Not Found" };
+  const url = `https://bikrichat.sajedar.com/legal/${page.slug}`;
   return {
     title: page.title,
     description: page.summary,
+    alternates: {
+      canonical: `/legal/${page.slug}`,
+    },
+    openGraph: {
+      type: "website",
+      url,
+      title: `${page.title} | BikriChat Nepal`,
+      description: page.summary,
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: `${page.title} | BikriChat Nepal`,
+      description: page.summary,
+    },
   };
 }
 
@@ -34,8 +49,23 @@ export default async function LegalPage({
   const page = LEGAL_PAGES.find((l) => l.slug === slug);
   if (!page) notFound();
 
+  const pageUrl = `https://bikrichat.sajedar.com/legal/${page.slug}`;
+  const breadcrumbLd = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Home", item: "https://bikrichat.sajedar.com" },
+      { "@type": "ListItem", position: 2, name: "Legal", item: "https://bikrichat.sajedar.com/legal/privacy-policy" },
+      { "@type": "ListItem", position: 3, name: page.title, item: pageUrl },
+    ],
+  };
+
   return (
     <div className="flex min-h-screen flex-col bg-white">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbLd) }}
+      />
       <Navbar />
 
       <main className="mx-auto w-full max-w-6xl flex-1 px-4 py-14 sm:px-6 lg:px-8">

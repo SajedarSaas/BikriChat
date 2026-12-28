@@ -205,6 +205,23 @@ export function Navbar() {
                 </Link>
               ))}
             </div>
+            <div className="mt-4 flex flex-wrap items-center gap-3 border-t border-slate-100 pt-4 text-xs">
+              <span className="font-bold uppercase tracking-wider text-slate-500">Nepal Highlights:</span>
+              <Link
+                href="/pp-comment-auto-reply-facebook"
+                onClick={() => setOpenMenu(null)}
+                className="rounded-lg bg-emerald-50 px-3 py-1.5 font-semibold text-emerald-700 transition hover:bg-emerald-100"
+              >
+                Facebook PP Comment Auto-Reply
+              </Link>
+              <Link
+                href="/manychat-alternative-nepal"
+                onClick={() => setOpenMenu(null)}
+                className="rounded-lg bg-emerald-50 px-3 py-1.5 font-semibold text-emerald-700 transition hover:bg-emerald-100"
+              >
+                ManyChat Alternative Nepal (NPR)
+              </Link>
+            </div>
           </div>
         </div>
       )}
@@ -274,6 +291,12 @@ export function Navbar() {
           <div className="flex flex-col gap-2">
             <Link href="/#whatsapp-solutions" onClick={() => setMobileOpen(false)} className="rounded-lg px-3 py-2 text-sm font-medium text-slate-800 hover:bg-slate-100">
               {dict.nav.whatsapp}
+            </Link>
+            <Link href="/pp-comment-auto-reply-facebook" onClick={() => setMobileOpen(false)} className="rounded-lg px-3 py-2 text-sm font-medium text-emerald-700 hover:bg-emerald-50">
+              Facebook PP Auto-Reply
+            </Link>
+            <Link href="/manychat-alternative-nepal" onClick={() => setMobileOpen(false)} className="rounded-lg px-3 py-2 text-sm font-medium text-emerald-700 hover:bg-emerald-50">
+              ManyChat Alternative Nepal
             </Link>
             <Link href="/#industries" onClick={() => setMobileOpen(false)} className="rounded-lg px-3 py-2 text-sm font-medium text-slate-800 hover:bg-slate-100">
               {dict.nav.industries}

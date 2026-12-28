@@ -1,12 +1,6 @@
 import type { Metadata } from "next";
 import "./globals.css";
 import { LocaleProvider } from "@/components/LocaleProvider";
-import { LOCALES } from "@/lib/i18n";
-
-const languagesMap: Record<string, string> = {};
-for (const l of LOCALES) {
-  languagesMap[l.code] = `/?lang=${l.code}`;
-}
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://bikrichat.sajedar.com"),
@@ -16,9 +10,24 @@ export const metadata: Metadata = {
   },
   description:
     "Self-serve automation for Nepali online shops: Facebook PP comment auto-reply, Instagram DM flows, WhatsApp order tracking, and on-site conversion widgets with NPR pricing.",
+  keywords: [
+    "BikriChat Nepal",
+    "Facebook PP comment auto-reply",
+    "ManyChat alternative Nepal",
+    "Instagram DM automation Nepal",
+    "WhatsApp automation Nepal",
+    "Nepali e-commerce chatbot",
+    "Romanized Nepali auto-reply",
+    "cart recovery WhatsApp",
+    "order tracking WhatsApp",
+    "Sajedar",
+  ],
+  authors: [{ name: "BikriChat Nepal", url: "https://bikrichat.sajedar.com" }],
+  creator: "BikriChat Nepal",
+  publisher: "Sajedar.com",
   openGraph: {
     type: "website",
-    url: "https://bikrichat.sajedar.com",
+    locale: "en_US",
     siteName: "BikriChat Nepal",
     title: "BikriChat Nepal — Facebook, Instagram & WhatsApp Automation",
     description:
@@ -30,9 +39,16 @@ export const metadata: Metadata = {
     description:
       "Turn Facebook, Instagram, WhatsApp, and storefront visitors into repeat sales in Nepal.",
   },
-  alternates: {
-    canonical: "/",
-    languages: languagesMap,
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+      "max-video-preview": -1,
+    },
   },
 };
 
