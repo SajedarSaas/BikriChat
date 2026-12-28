@@ -13,12 +13,14 @@ export const metadata: Metadata = {
     canonical: "/tools/whatsapp-button-generator",
   },
   openGraph: {
+    images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: "BikriChat Nepal — Facebook, Instagram & WhatsApp Automation" }],
     type: "website",
     url: PAGE_URL,
     title: `${TITLE} | BikriChat Nepal`,
     description: DESCRIPTION,
   },
   twitter: {
+    images: ["/twitter-image"],
     card: "summary_large_image",
     title: `${TITLE} | BikriChat Nepal`,
     description: DESCRIPTION,

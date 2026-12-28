@@ -27,12 +27,14 @@ export async function generateMetadata({
       canonical: `/solutions/${solution.slug}`,
     },
     openGraph: {
+      images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: "BikriChat Nepal — Facebook, Instagram & WhatsApp Automation" }],
       type: "website",
       url,
       title: `${solution.name} | BikriChat Nepal`,
       description: solution.shortDesc,
     },
     twitter: {
+      images: ["/twitter-image"],
       card: "summary_large_image",
       title: `${solution.name} | BikriChat Nepal`,
       description: solution.shortDesc,

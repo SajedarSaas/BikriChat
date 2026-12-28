@@ -9,6 +9,7 @@ export const metadata: Metadata = {
     "Automatically reply to 'PP', 'Price?', and 'Available?' comments on Facebook and Instagram in Nepal, sending instant DM prices in NPR.",
   alternates: { canonical: "/pp-comment-auto-reply-facebook" },
   openGraph: {
+    images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: "BikriChat Nepal — Facebook, Instagram & WhatsApp Automation" }],
     type: "website",
     url: "https://bikrichat.sajedar.com/pp-comment-auto-reply-facebook",
     title: "Facebook PP & Price Comment Auto-Reply Tool Nepal | BikriChat Nepal",
@@ -16,6 +17,7 @@ export const metadata: Metadata = {
       "Automatically reply to 'PP', 'Price?', and 'Available?' comments on Facebook and Instagram in Nepal, sending instant DM prices in NPR.",
   },
   twitter: {
+    images: ["/twitter-image"],
     card: "summary_large_image",
     title: "Facebook PP & Price Comment Auto-Reply Tool Nepal | BikriChat Nepal",
     description:

@@ -9,6 +9,7 @@ export const metadata: Metadata = {
     "Looking for a ManyChat alternative in Nepal? BikriChat Nepal supports Romanized Nepali replies, Facebook, Instagram, and WhatsApp flows with local NPR billing.",
   alternates: { canonical: "/manychat-alternative-nepal" },
   openGraph: {
+    images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: "BikriChat Nepal — Facebook, Instagram & WhatsApp Automation" }],
     type: "website",
     url: "https://bikrichat.sajedar.com/manychat-alternative-nepal",
     title: "ManyChat Alternative in Nepal (Romanized Nepali + NPR Billing) | BikriChat Nepal",
@@ -16,6 +17,7 @@ export const metadata: Metadata = {
       "Looking for a ManyChat alternative in Nepal? BikriChat Nepal supports Romanized Nepali replies, Facebook, Instagram, and WhatsApp flows with local NPR billing.",
   },
   twitter: {
+    images: ["/twitter-image"],
     card: "summary_large_image",
     title: "ManyChat Alternative in Nepal | BikriChat Nepal",
     description:

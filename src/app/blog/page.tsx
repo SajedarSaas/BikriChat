@@ -14,12 +14,14 @@ export const metadata: Metadata = {
     canonical: "/blog",
   },
   openGraph: {
+    images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: "BikriChat Nepal — Facebook, Instagram & WhatsApp Automation" }],
     type: "website",
     url: "https://bikrichat.sajedar.com/blog",
     title: "Blog & Articles | BikriChat Nepal",
     description: "E-commerce WhatsApp marketing guides, Facebook comment automation tips, and conversion articles from BikriChat Nepal.",
   },
   twitter: {
+    images: ["/twitter-image"],
     card: "summary_large_image",
     title: "Blog & Articles | BikriChat Nepal",
     description: "E-commerce WhatsApp marketing guides, Facebook comment automation tips, and conversion articles from BikriChat Nepal.",

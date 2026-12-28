@@ -13,6 +13,7 @@ export const metadata: Metadata = {
     canonical: "/about",
   },
   openGraph: {
+    images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: "BikriChat Nepal — Facebook, Instagram & WhatsApp Automation" }],
     type: "website",
     url: "https://bikrichat.sajedar.com/about",
     title: "About | BikriChat Nepal",
@@ -20,6 +21,7 @@ export const metadata: Metadata = {
       "Built for Nepali e-commerce sellers and global online stores: Facebook PP comment auto-reply, Instagram DM flows, and WhatsApp automation.",
   },
   twitter: {
+    images: ["/twitter-image"],
     card: "summary_large_image",
     title: "About | BikriChat Nepal",
     description:

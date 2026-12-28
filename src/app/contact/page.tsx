@@ -11,12 +11,14 @@ export const metadata: Metadata = {
     canonical: "/contact",
   },
   openGraph: {
+    images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: "BikriChat Nepal — Facebook, Instagram & WhatsApp Automation" }],
     type: "website",
     url: "https://bikrichat.sajedar.com/contact",
     title: "Contact | BikriChat Nepal",
     description: "Contact the BikriChat Nepal team for module inquiries, store onboarding, NPR billing, or partner support.",
   },
   twitter: {
+    images: ["/twitter-image"],
     card: "summary_large_image",
     title: "Contact | BikriChat Nepal",
     description: "Contact the BikriChat Nepal team for module inquiries, store onboarding, NPR billing, or partner support.",
