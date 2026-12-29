@@ -47,8 +47,9 @@ export default function HomePage() {
         description: DESCRIPTION,
         parentOrganization: {
           "@type": "Organization",
-          name: "Sajedar.com",
-          url: "https://sajedar.com",
+          "@id": "https://www.sajedar.com/#organization",
+          name: "Sajedar",
+          url: "https://www.sajedar.com",
         },
       },
       {
